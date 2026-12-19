@@ -65,3 +65,7 @@ Node 22.12+ is only needed for browser tests. Use `LENS_BROWSER=firefox` or `LEN
 ## Credits
 
 [MIT](LICENSE). The tokenizer derives from Rattle Diff under its [MIT license](docs/LICENSE-lexer.txt). The [image fixture](examples/image) uses the [Rattle Image source license](examples/image/LICENSE). Boomslang is an independent project for Anthropic’s research preview.
+
+---
+
+[Three-step tour](https://machatter1.github.io/rattle-arcade/guide/#lens/1) · [Rattle Field Guide](https://machatter1.github.io/rattle-arcade/guide/) · [Related project · Kingsnake (Rattle Mutate)](https://github.com/MacHatter1/rattle-mutate)

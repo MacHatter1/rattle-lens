@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-va+L3AChqlo7WyeI9Nc+5SSjekJAj2y3pIEITCe4bZA='; script-src 'sha256-j3Sxw/imnaVtbZsibBJC3TMH0Tt6jdH9+EcD6y3f/NQ='; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-gZJNyiACFUo1sVgSY8xMBcfSG+c4RjE9RJ+iO59IPwA='; script-src 'sha256-j3Sxw/imnaVtbZsibBJC3TMH0Tt6jdH9+EcD6y3f/NQ='; img-src data:">
 <title>Boomslang · Rattle Lens</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%22-11%20-48%20252%20252%22%20fill%3D%22none%22%20stroke%3D%22%231c3426%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Crect%20x%3D%22-10%22%20y%3D%22-47%22%20width%3D%22250%22%20height%3D%22250%22%20rx%3D%2260%22%20stroke%3D%22none%22%20fill%3D%22%23dbebb4%22/%3E%20%3Cpath%20d%3D%22M108%20102c8%2033%2079%2031%2077-5-1-21-23-23-20-2q2%2013%2023%201l19-13%22%20stroke-width%3D%2223%22/%3E%20%3Cpath%20d%3D%22M108%20102c8%2033%2079%2031%2077-5-1-21-23-23-20-2q2%2013%2023%201l19-13%22%20stroke-width%3D%2215%22%20stroke%3D%22%238bcb4c%22/%3E%20%3Cpath%20d%3D%22M23%20110h70L53%2079m40%2031h54l33-35h24%22%20stroke-width%3D%2214%22/%3E%20%3Cpath%20d%3D%22M23%20110h70L53%2079m40%2031h54l33-35h24%22%20stroke%3D%22%23df9d5e%22%20stroke-width%3D%227%22/%3E%20%3Cg%20fill%3D%22%23eff8af%22%3E%20%3Ccircle%20cx%3D%2222%22%20cy%3D%22110%22%20r%3D%2210%22/%3E%3Ccircle%20cx%3D%2253%22%20cy%3D%2279%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%22203%22%20cy%3D%2275%22%20r%3D%2210%22/%3E%20%3C/g%3E%20%3Cpath%20d%3D%22M107%2071c-29-3-39%2061-3%2058%2025-2%2031-53%204-69%22%20stroke-width%3D%2231%22/%3E%20%3Cpath%20d%3D%22M107%2071c-29-3-39%2061-3%2058%2025-2%2031-53%204-69%22%20stroke-width%3D%2223%22%20stroke%3D%22%238bcb4c%22/%3E%20%3Cpath%20d%3D%22m96%2098%207%204m-8%209%206%202%22%20stroke%3D%22%23397e38%22%20stroke-width%3D%225%22/%3E%20%3Cpath%20fill%3D%22%238bcb4c%22%20d%3D%22M92%2076Q71%2058%2086%2035q20-24%2053-9l32%2019q17%2019-10%2028-35%2014-55%205%22/%3E%20%3Cpath%20d%3D%22M133%2067q9%202%2040-7m-7-10h1%22/%3E%20%3Cpath%20d%3D%22M155%2065c6%203%2018%200%2024-6l5-7m-5%207%2011-1%22%20stroke%3D%22%23e05b49%22%20stroke-width%3D%223.5%22/%3E%20%3Ccircle%20cx%3D%22113%22%20cy%3D%2244%22%20r%3D%2224%22%20fill%3D%22%23faf3cb%22/%3E%20%3Ccircle%20cx%3D%22119%22%20cy%3D%2244%22%20r%3D%2215%22%20fill%3D%22%231c3426%22/%3E%20%3Ccircle%20cx%3D%22124%22%20cy%3D%2237%22%20r%3D%225%22%20fill%3D%22%23faf3cb%22%20stroke%3D%22none%22/%3E%20%3Cpath%20d%3D%22M35%2057C8%2058%2013%2036%2012%2031q29%201%2023%2026zm2-2q-4-34%2028-37-1%2027-28%2037z%22%20fill%3D%22%238bcb4c%22/%3E%20%3C/svg%3E%20">
 <style>:root {
@@ -279,12 +279,17 @@ dialog.source { width:min(910px,96vw); }
   .node { animation:appear .17s ease-out; }
   @keyframes appear { from { opacity:.5; } }
 }
+header a.brand{color:inherit;text-decoration:none}
+header a.brand:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+header a.brand .repo-label{display:inline-block;white-space:nowrap;margin-left:4px;padding:2px 0 2px 14px;border-left:1px solid color-mix(in srgb,currentColor 23%,transparent);font:500 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0;opacity:.86}
+header a.brand:hover .repo-label{opacity:1;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:998px){header a.brand .repo-label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;border:none;padding:0}}
 </style>
 </head>
 <body>
 <noscript>This interactive map needs JavaScript. You can read the same data in the JSON report.</noscript>
 <header>
-  <div class="brand">
+  <a class="brand" href="https://github.com/MacHatter1/rattle-lens" target="_blank" rel="noopener noreferrer" title="Boomslang on GitHub">
     <svg aria-hidden="true" width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="-11 -48 252 252" fill="none" stroke="#1c3426" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
   <rect x="-10" y="-47" width="250" height="250" rx="60" stroke="none" fill="#dbebb4"/>
   <path d="M108 102c8 33 79 31 77-5-1-21-23-23-20-2q2 13 23 1l19-13" stroke-width="23"/>
@@ -305,8 +310,7 @@ dialog.source { width:min(910px,96vw); }
   <circle cx="124" cy="37" r="5" fill="#faf3cb" stroke="none"/>
   <path d="M35 57C8 58 13 36 12 31q29 1 23 26zm2-2q-4-34 28-37-1 27-28 37z" fill="#8bcb4c"/>
 </svg>
-    <h1>Boomslang</h1>
-  </div>
+    <h1>Boomslang</h1> <span class="repo-label">GitHub <span aria-hidden="true">↗</span></span></a>
   <div class="project">
     <i data-icon="package"></i>
     <select id="project" aria-label="Project"></select>
