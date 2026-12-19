@@ -1,0 +1,7 @@
+-- This deliberate hole models a proof still under review.
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+use Rattle.meter.crate.needs as needs
+pub classify {𝓁} : needs.classify-needs {𝓁}
+classify = ?remaining

@@ -1,0 +1,16 @@
+OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
+INFO: Invocation ID: 074c3c01-19aa-4ece-8e05-ac98092a4fc7
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 2 targets (6 packages loaded, 6 targets configured)
+Analyzing: 2 targets (6 packages loaded, 6 targets configured)
+
+INFO: Analyzed 2 targets (175 packages loaded, 8301 targets configured).
+[34 / 69] [Prepa] Checking the theorem of //kernels:image_kernels.tests ... (2 actions, 0 running)
+[62 / 69] Checking the theorem of //native:image_pipe; 5s disk-cache, processwrapper-sandbox ... (2 actions, 1 running)
+[66 / 69] Checking the verdict of //native:image_pipe; 11s disk-cache, processwrapper-sandbox
+INFO: Found 2 targets...
+INFO: Elapsed time: 76.783s, Critical Path: 47.73s
+INFO: 18 processes: 51 action cache hit, 5 internal, 13 processwrapper-sandbox.
+INFO: Build completed successfully, 18 total actions

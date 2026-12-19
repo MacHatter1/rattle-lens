@@ -1,0 +1,6 @@
+from Prim.Native.Nat use ℕ
+from native.Bool use ltb
+from std.Bool use Bool
+
+abbrev pub is_high : ℕ → Bool
+is_high level = ltb 70 level

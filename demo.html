@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-va+L3AChqlo7WyeI9Nc+5SSjekJAj2y3pIEITCe4bZA='; script-src 'sha256-j3Sxw/imnaVtbZsibBJC3TMH0Tt6jdH9+EcD6y3f/NQ='; img-src data:">
+<title>Boomslang · Rattle Lens</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%22-11%20-48%20252%20252%22%20fill%3D%22none%22%20stroke%3D%22%231c3426%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Crect%20x%3D%22-10%22%20y%3D%22-47%22%20width%3D%22250%22%20height%3D%22250%22%20rx%3D%2260%22%20stroke%3D%22none%22%20fill%3D%22%23dbebb4%22/%3E%20%3Cpath%20d%3D%22M108%20102c8%2033%2079%2031%2077-5-1-21-23-23-20-2q2%2013%2023%201l19-13%22%20stroke-width%3D%2223%22/%3E%20%3Cpath%20d%3D%22M108%20102c8%2033%2079%2031%2077-5-1-21-23-23-20-2q2%2013%2023%201l19-13%22%20stroke-width%3D%2215%22%20stroke%3D%22%238bcb4c%22/%3E%20%3Cpath%20d%3D%22M23%20110h70L53%2079m40%2031h54l33-35h24%22%20stroke-width%3D%2214%22/%3E%20%3Cpath%20d%3D%22M23%20110h70L53%2079m40%2031h54l33-35h24%22%20stroke%3D%22%23df9d5e%22%20stroke-width%3D%227%22/%3E%20%3Cg%20fill%3D%22%23eff8af%22%3E%20%3Ccircle%20cx%3D%2222%22%20cy%3D%22110%22%20r%3D%2210%22/%3E%3Ccircle%20cx%3D%2253%22%20cy%3D%2279%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%22203%22%20cy%3D%2275%22%20r%3D%2210%22/%3E%20%3C/g%3E%20%3Cpath%20d%3D%22M107%2071c-29-3-39%2061-3%2058%2025-2%2031-53%204-69%22%20stroke-width%3D%2231%22/%3E%20%3Cpath%20d%3D%22M107%2071c-29-3-39%2061-3%2058%2025-2%2031-53%204-69%22%20stroke-width%3D%2223%22%20stroke%3D%22%238bcb4c%22/%3E%20%3Cpath%20d%3D%22m96%2098%207%204m-8%209%206%202%22%20stroke%3D%22%23397e38%22%20stroke-width%3D%225%22/%3E%20%3Cpath%20fill%3D%22%238bcb4c%22%20d%3D%22M92%2076Q71%2058%2086%2035q20-24%2053-9l32%2019q17%2019-10%2028-35%2014-55%205%22/%3E%20%3Cpath%20d%3D%22M133%2067q9%202%2040-7m-7-10h1%22/%3E%20%3Cpath%20d%3D%22M155%2065c6%203%2018%200%2024-6l5-7m-5%207%2011-1%22%20stroke%3D%22%23e05b49%22%20stroke-width%3D%223.5%22/%3E%20%3Ccircle%20cx%3D%22113%22%20cy%3D%2244%22%20r%3D%2224%22%20fill%3D%22%23faf3cb%22/%3E%20%3Ccircle%20cx%3D%22119%22%20cy%3D%2244%22%20r%3D%2215%22%20fill%3D%22%231c3426%22/%3E%20%3Ccircle%20cx%3D%22124%22%20cy%3D%2237%22%20r%3D%225%22%20fill%3D%22%23faf3cb%22%20stroke%3D%22none%22/%3E%20%3Cpath%20d%3D%22M35%2057C8%2058%2013%2036%2012%2031q29%201%2023%2026zm2-2q-4-34%2028-37-1%2027-28%2037z%22%20fill%3D%22%238bcb4c%22/%3E%20%3C/svg%3E%20">
+<style>:root {
+  --ink:#211f30; --muted:#666476; --rail:#fdfdff; --paper:#f7f7fb; --line:#e1e0e9;
+  --purple:#6046bd; --lilac:#eeeaff; --accent:#d3c9ff; --teal:#087462; --mint:#dcf5ea;
+  --amber:#8b5605; --sand:#fff1cf; --orange:#ad421f; --coral:#ffebe0;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased;
+}
+* { box-sizing:border-box; }
+body,h1,h2,h3,p,pre,ul { margin:0; }
+body { display:grid; grid-template-rows:65px minmax(0,1fr) 34px; height:100vh; height:100dvh; min-height:400px; }
+[hidden],.mobile { display:none!important; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+h1,h2,h3 { font-weight:650; line-height:1.25; letter-spacing:-.03em; }
+h1 { font-size:21px; white-space:nowrap; letter-spacing:-.045em; }
+h2 { font-size:16px; }
+h3 { font-size:14px; }
+small { font-size:12px; }
+code,pre,kbd { font-family:var(--mono); }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; line-height:1.65; tab-size:4; }
+button,input,select { font:inherit; color:inherit; }
+button,select { background:transparent; border:0; cursor:pointer; }
+button { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:0 10px; height:34px; border-radius:7px; font-size:13px; font-weight:550; line-height:1.25; }
+button:disabled { opacity:.37; cursor:default; }
+button:not(:disabled):hover { background:rgba(87,73,150,.08); }
+select { appearance:none; padding:0; }
+:focus-visible { outline:3px solid #6755d4; outline-offset:2px; }
+header :focus-visible { outline-color:var(--accent); }
+i { display:inline-flex; flex:none; line-height:0; font-style:normal; }
+i svg { width:17px; height:17px; }
+.row,.brand,.actions,header,footer,.project,.toolbar,.views,.history,.search,.map-controls,.zoom,.modal-head,#panes { display:flex; align-items:center; }
+.row,.toolbar,.modal-head,.map-controls { justify-content:space-between; }
+header { background:#242135; color:white; padding:0 24px; gap:28px; }
+.brand { gap:10px; }
+.project { position:relative; padding-left:22px; border-left:1px solid #514d63; gap:7px; color:#e9e6f9; min-width:0; }
+.project select { font-size:14px; font-weight:520; min-width:0; max-width:36vw; padding:5px 22px 5px 0; text-overflow:ellipsis; }
+.project i { color:#c8bddf; }
+.project i:last-child,.kind-select i { position:absolute; right:0; pointer-events:none; }
+.project:has(select:disabled) i:last-child { display:none; }
+.project select:disabled { cursor:auto; opacity:1; }
+.actions { gap:7px; margin-left:auto; }
+.actions button { white-space:nowrap; color:#edeafa; }
+.actions button:hover { background:#39354d; }
+.actions b,.views b,.count { font:550 11px/19px var(--mono); padding:0 6px; border-radius:5px; }
+.actions b { background:#48435e; }
+#download { background:#d4c9ff; color:#2a2045; padding-inline:14px; margin-left:3px; font-weight:650; }
+#download:hover { background:#e6deff; }
+main { min-height:0; display:grid; grid-template-columns:clamp(218px,18vw,290px) minmax(0,1fr) clamp(296px,24vw,384px); }
+aside { min-width:0; background:var(--rail); }
+#symbols { border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+.lookup { padding:21px 16px 17px; }
+.lookup h2 { display:flex; align-items:center; gap:8px; }
+.count,.views b { color:var(--muted); background:#efeff5; }
+.kind-select { display:flex; align-items:center; position:relative; justify-content:flex-end; min-width:0; }
+.kind-select select { width:100%; max-width:98px; min-width:0; padding:4px 18px 4px 4px; text-align:right; font-size:12px; font-weight:550; color:#5b566c; text-overflow:ellipsis; }
+.kind-select i svg,.project i svg { width:15px; }
+.search { margin-top:15px; background:white; border:1px solid #d9d7e4; color:var(--muted); border-radius:7px; height:37px; padding:0 10px; gap:7px; box-shadow:0 1px 2px #21213905; }
+.search input { border:none; outline:none; min-width:0; width:100%; font-size:13px; color:var(--ink); }
+.search:focus-within { border-color:#7565da; box-shadow:0 0 0 3px var(--lilac); }
+.search input::placeholder { color:#726f80; }
+.search kbd { font-size:11px; font-weight:500; padding:1px 5px; border:1px solid var(--line); border-radius:4px; }
+.search:has(input:not(:placeholder-shown)) kbd { display:none; }
+.scroll,.stage,#modalBody { overflow:auto; scrollbar-width:thin; scrollbar-color:#cbc8d7 transparent; }
+#results { padding:0 10px 24px; }
+.group { margin-bottom:16px; }
+.group-name,.eyebrow,.node-type,.category { font-size:10.5px; line-height:1.4; font-weight:680; letter-spacing:.075em; text-transform:uppercase; color:var(--muted); }
+.group-name { padding:7px; display:flex; gap:7px; align-items:center; }
+.group-name i svg { width:14px; height:14px; }
+.ell { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.result { width:100%; justify-content:flex-start; height:34px; font:500 12.5px/1.2 var(--mono); padding:0 9px; gap:10px; text-align:left; }
+.result[aria-current] { background:var(--lilac)!important; color:#4a339f; font-weight:650; }
+.glyph { font:600 11px/19px var(--mono); background:var(--tint); color:var(--tone); width:20px; height:19px; border-radius:5px; display:inline-grid; place-items:center; }
+.function { --tint:var(--lilac); --tone:var(--purple); }
+.spec,.lemma { --tint:var(--mint); --tone:var(--teal); }
+.proof { --tint:var(--sand); --tone:var(--amber); }
+.build,.flagged { --tint:var(--coral); --tone:var(--orange); }
+.has-marker { color:var(--orange); margin-left:auto; }
+.has-marker svg { width:14px; height:14px; }
+#workspace { display:grid; grid-template-rows:58px minmax(0,1fr); min-width:0; min-height:0; }
+.toolbar { background:white; border-bottom:1px solid var(--line); padding:0 18px; gap:8px; }
+.views { gap:6px; }
+.views button { color:#5e596e; }
+.views button[aria-pressed=true] { background:var(--lilac); color:#4d389d; }
+.views b.on { background:var(--coral); color:var(--orange); }
+.history { gap:2px; }
+.history button,.zoom button,.modal-head button { width:32px; padding:0; }
+.history button { color:#554e68; }
+#map { min-height:0; display:grid; grid-template-rows:minmax(0,1fr) 66px; background-color:var(--paper); background-image:radial-gradient(#d9d7e6 .75px,transparent .9px); background-size:17px 17px; }
+.stage { overscroll-behavior:contain; }
+.stage:focus-visible { outline-offset:-4px; }
+.stage.movable { cursor:grab; }
+.stage.dragging { cursor:grabbing; user-select:none; }
+#graph { position:relative; min-height:100%; min-width:100%; }
+#graph>svg { position:absolute; inset:0; pointer-events:none; overflow:visible; }
+.node { position:absolute; display:flex; flex-direction:column; align-items:stretch; justify-content:center; gap:7px; text-align:left; background:#fff; border:1px solid #d5d3e1; border-radius:10px; box-shadow:0 3px 8px #2c23450a,0 1px 2px #2017330a; padding:8px 13px; font-size:calc(13.5px * var(--scale)); }
+.node:not(:disabled):hover { background:#fff; border-color:var(--tone); box-shadow:0 3px 12px #351e6e1c; }
+.node-type { color:var(--tone); display:flex; align-items:center; font-size:calc(10px * var(--scale)); gap:6px; letter-spacing:.055em; }
+.node-type strong { font:500 calc(11px * var(--scale))/1 var(--mono); margin-left:auto; color:var(--muted); }
+.node-type i svg { height:calc(14px * var(--scale)); width:calc(14px * var(--scale)); }
+.node-name { font-family:var(--mono); font-weight:600; letter-spacing:-.03em; }
+.node.center,.node.center:hover { background:#34285c; color:white; border-color:#34285c; box-shadow:0 0 0 4px #dcd4ff,0 8px 18px #26195f20; }
+.center .node-type { color:#d6caff; }
+.graph-label { background:var(--paper); position:absolute; text-align:center; font-size:calc(10px * var(--scale)); }
+.graph-empty { position:absolute; font-size:12px; color:var(--muted); text-align:center; }
+.map-controls { padding:0 20px; gap:7px; }
+#key { display:flex; gap:14px; background:var(--paper); font-size:11px; color:var(--muted); font-weight:550; }
+#key span { display:flex; align-items:center; gap:6px; }
+#key i { border-top:2px solid #8974d1; width:17px; }
+#key span:nth-child(2) i { border-color:var(--teal); border-top-style:dashed; }
+#key span:nth-child(3) i { border-color:var(--amber); border-top-style:dotted; }
+.zoom { background:white; border-radius:8px; border:1px solid var(--line); box-shadow:0 1px 4px #20173309; }
+.zoom button { color:#58536c; height:32px; }
+#reset { font:500 12px var(--mono); width:46px; }
+#fit { border-left:1px solid var(--line); border-radius:0 7px 7px 0; }
+#inspector { border-left:1px solid var(--line); padding:0 20px 24px; }
+#inspector section { padding:21px 0; }
+#inspector section+section { border-top:1px solid var(--line); }
+.category { display:inline-flex; align-items:center; gap:6px; color:var(--tone); }
+.category i svg { width:15px; height:15px; }
+.symbol-name { font:650 22px/1.25 var(--mono); letter-spacing:-.04em; overflow-wrap:anywhere; margin-top:9px; }
+.path { display:inline-flex; align-items:center; padding:0; margin-top:5px; font-size:12px; line-height:1.5; height:auto; text-align:left; max-width:100%; color:var(--muted); font-weight:450; overflow-wrap:anywhere; }
+.path i svg { width:14px; height:14px; }
+.attrs { display:flex; flex-wrap:wrap; gap:6px; margin-top:13px; }
+.attrs span { padding:3px 6px; border-radius:5px; font:500 11.5px var(--mono); background:#f0eef7; color:#5a4d83; overflow-wrap:anywhere; }
+#inspector h3 { display:flex; gap:8px; align-items:center; margin-bottom:12px; }
+.code { background:#f4f3fa; padding:13px; border:1px solid #e9e7f1; border-radius:8px; }
+.code+.code { margin-top:8px; }
+.code.contract { border-color:#d4eae3; background:#eef9f5; color:#114f47; }
+.code .keyword { color:#5940b6; font-weight:650; }
+.code .datatype { color:#9c421c; }
+.code.contract .keyword { color:#086e5a; }
+.links { display:grid; gap:4px; }
+.link { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:8px; justify-content:normal; text-align:left; padding:0 4px; height:31px; }
+.link code { font-size:12px; }
+.link small { color:var(--muted); font-size:11.5px; font-weight:500; }
+.outline { border:1px solid #d9d6e6; color:#433570; background:white; height:36px; }
+.button-block { width:100%; margin-top:14px; }
+.note,.explain { font-size:13px; color:var(--muted); line-height:1.55; overflow-wrap:anywhere; }
+.warning { padding:12px; background:#fff2ea; color:#872f13; border-radius:8px; font-size:13px; margin-top:8px; overflow-wrap:anywhere; }
+.warning strong { display:block; margin-bottom:5px; }
+.sheet { padding:27px clamp(18px,2.4vw,40px) 36px; }
+.sheet h2 { font-size:24px; margin:0 0 8px; overflow-wrap:anywhere; }
+.sheet h3 { margin:26px 0 10px; }
+.sheet h3 .count { margin-left:5px; }
+.sheet .note { font-size:14px; max-width:65ch; }
+.segment { display:flex; gap:3px; width:fit-content; background:#eae9f2; padding:3px; border-radius:8px; margin-top:20px; }
+.segment button { font-size:12px; }
+.segment [aria-pressed=true] { background:white; box-shadow:0 2px 5px #31285410; }
+.table { background:white; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+.table .data-row { display:grid; padding:14px 16px; text-align:left; grid-template-columns:auto 1fr auto; align-items:start; gap:10px; width:100%; border-radius:0; height:auto; min-height:48px; font-size:13px; }
+.table>*+* { border-top:1px solid var(--line); }
+.table .data-row:focus-visible { outline-offset:-4px; }
+.data-row code { font-size:12px; overflow-wrap:anywhere; }
+.data-row small { display:block; margin-top:5px; font-weight:400; color:var(--muted); line-height:1.5; overflow-wrap:anywhere; }
+.data-row i { color:var(--tone); }
+.no-results { font-size:13px; color:var(--muted); text-align:center; align-content:center; padding:30px 10px; }
+.more { margin:12px auto; display:block; color:var(--purple); }
+footer { background:white; color:var(--muted); border-top:1px solid var(--line); font-size:11.5px; gap:16px; justify-content:space-between; padding:0 16px; }
+footer button { font-size:11.5px; height:27px; padding:0 5px; }
+footer button i svg { width:14px; }
+#digest { font:500 11px var(--mono); }
+footer #summary { text-overflow:ellipsis; white-space:nowrap; overflow:hidden; }
+dialog { border:none; width:min(650px,94vw); max-height:90vh; max-height:90dvh; border-radius:16px; padding:0; background:white; color:var(--ink); box-shadow:0 14px 90px #16102833; }
+dialog[open] { display:flex; flex-direction:column; }
+dialog::backdrop { background:#19132c69; }
+dialog.source { width:min(910px,96vw); }
+.modal-head { padding:17px 18px 17px 24px; gap:16px; border-bottom:1px solid var(--line); }
+.modal-head h2 { font-size:18px; overflow-wrap:anywhere; }
+#modalBody { padding:20px 24px 27px; }
+#modalBody>p { margin-bottom:14px; font-size:14px; color:#535065; }
+#modalBody>h3 { margin:22px 0 8px; }
+#modalBody h3:first-child { margin-top:0; }
+#modalBody .code { margin-bottom:15px; }
+#modalBody details { margin-top:14px; }
+#modalBody summary { cursor:pointer; font-weight:600; }
+#modalBody details pre { margin-top:10px; max-height:380px; overflow:auto; }
+#modalBody input[type=file] { max-width:100%; font-size:13px; }
+#modalBody .digest-text { overflow-wrap:anywhere; font:500 12px/1.55 var(--mono); }
+.source #modalBody { padding:0; background:#fcfcfe; }
+.source pre { display:flex; padding:0 24px 0 0; line-height:1.85; font-size:13px; }
+.source .ln { color:#625e72; min-width:4.2em; text-align:right; padding-right:14px; margin-right:16px; user-select:none; border-right:1px solid #e0dee9; flex:none; }
+.source .highlight { background:#ebe6ff; }
+.source .jump { padding:14px 24px; display:flex; align-items:center; justify-content:space-between; }
+.source .jump button { color:var(--purple); }
+.source .jump select { max-width:60%; padding:6px; appearance:auto; border:1px solid #d9d5e5; border-radius:6px; }
+@media (max-width:1130px) {
+  main { grid-template-columns:203px minmax(0,1fr) 267px; }
+  .lookup { padding-inline:12px; }
+  .kind-select select { max-width:82px; }
+  #inspector { padding-inline:15px; }
+  .toolbar,.map-controls { padding-inline:12px; }
+  .views { gap:2px; }
+  .views button { padding-inline:8px; }
+  #key { gap:9px; }
+  #key i { width:13px; }
+  .actions span { font-size:12px; }
+  header { padding-inline:17px; gap:16px; }
+  .project { padding-left:15px; }
+  .project select { max-width:24vw; }
+}
+@media (max-width:960px) {
+  body { grid-template-rows:58px 49px minmax(0,1fr) 33px; }
+  #panes { display:flex!important; padding:6px 11px; background:white; border-bottom:1px solid var(--line); justify-content:center; gap:8px; }
+  #panes button { flex:1; max-width:175px; }
+  #panes [aria-pressed=true] { background:#30294e; color:white; }
+  main { display:block; }
+  main>* { height:100%; }
+  main[data-pane=symbols]>:not(#symbols),main[data-pane=workspace]>:not(#workspace),main[data-pane=inspector]>:not(#inspector) { display:none!important; }
+  #inspector { padding-inline:clamp(18px,6vw,60px); }
+  .actions span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .actions button,#download { padding-inline:8px; }
+  .project { flex:1; }
+  .project select { max-width:none; width:100%; }
+  .result,.link { height:39px; }
+  .kind-select select { max-width:140px; }
+  .lookup { padding:16px 20px; }
+  #results { padding-inline:18px; }
+  #symbols { border:none; }
+  #inspector { border:none; }
+  footer { padding-inline:10px; gap:8px; }
+}
+@media (max-width:600px) {
+  body { grid-template-rows:55px 47px minmax(0,1fr) 33px; }
+  h1 { font-size:17px; }
+  header { gap:9px; padding-inline:11px; }
+  .brand { gap:5px; }
+  .brand svg { width:27px; height:27px; }
+  .project { border:none; padding-left:0; }
+  .project select { font-size:12px; padding-right:14px; }
+  .project i:first-child,.wide,.actions b { display:none; }
+  .actions { gap:0; }
+  .actions button,#download { margin:0; width:32px; padding:0; }
+  .views button { font-size:12px; gap:4px; padding-inline:7px; }
+  .views b { padding-inline:4px; }
+  .history button { width:29px; }
+  .toolbar { gap:2px; padding-inline:9px; }
+  .toolbar i svg { width:15px; }
+  #workspace { grid-template-rows:47px minmax(0,1fr); }
+  #map { grid-template-rows:minmax(0,1fr) 49px; }
+  .zoom button { width:28px; height:31px; }
+  #reset { width:37px; }
+  .map-controls { padding-inline:9px; gap:4px; }
+  #key { gap:8px; font-size:10px; }
+  #key span { gap:4px; }
+  #key i { width:10px; }
+  .graph-label { font-size:10px; }
+  .node { padding:7px 10px; gap:4px; }
+  .sheet { padding-top:19px; }
+  #digest { display:none; }
+  #summary { font-size:10px; }
+  footer button { font-size:11px; white-space:nowrap; }
+  .source pre { font-size:12px; padding-right:12px; }
+  .source .ln { min-width:3em; padding-right:6px; margin-right:8px; }
+  .source .jump { padding:12px 10px; }
+  .table .data-row { padding:12px; }
+  .modal-head { padding:12px 14px; }
+  #modalBody { padding:16px; }
+  #panes { gap:4px; }
+  #panes button { min-width:0; padding:0 4px; font-size:12px; }
+}
+@media (max-width:365px) {
+  header { gap:7px; padding-inline:8px; }
+  .brand svg { display:none; }
+  h1 { font-size:16px; }
+  .actions button,#download { width:29px; }
+  .toolbar i[data-icon=impact],.toolbar i[data-icon=trust],.toolbar i[data-icon=map] { display:none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  button { transition:background-color .12s,border-color .12s; }
+  .node { animation:appear .17s ease-out; }
+  @keyframes appear { from { opacity:.5; } }
+}
+</style>
+</head>
+<body>
+<noscript>This interactive map needs JavaScript. You can read the same data in the JSON report.</noscript>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="-11 -48 252 252" fill="none" stroke="#1c3426" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="-10" y="-47" width="250" height="250" rx="60" stroke="none" fill="#dbebb4"/>
+  <path d="M108 102c8 33 79 31 77-5-1-21-23-23-20-2q2 13 23 1l19-13" stroke-width="23"/>
+  <path d="M108 102c8 33 79 31 77-5-1-21-23-23-20-2q2 13 23 1l19-13" stroke-width="15" stroke="#8bcb4c"/>
+  <path d="M23 110h70L53 79m40 31h54l33-35h24" stroke-width="14"/>
+  <path d="M23 110h70L53 79m40 31h54l33-35h24" stroke="#df9d5e" stroke-width="7"/>
+  <g fill="#eff8af">
+    <circle cx="22" cy="110" r="10"/><circle cx="53" cy="79" r="9"/><circle cx="203" cy="75" r="10"/>
+  </g>
+  <path d="M107 71c-29-3-39 61-3 58 25-2 31-53 4-69" stroke-width="31"/>
+  <path d="M107 71c-29-3-39 61-3 58 25-2 31-53 4-69" stroke-width="23" stroke="#8bcb4c"/>
+  <path d="m96 98 7 4m-8 9 6 2" stroke="#397e38" stroke-width="5"/>
+  <path fill="#8bcb4c" d="M92 76Q71 58 86 35q20-24 53-9l32 19q17 19-10 28-35 14-55 5"/>
+  <path d="M133 67q9 2 40-7m-7-10h1"/>
+  <path d="M155 65c6 3 18 0 24-6l5-7m-5 7 11-1" stroke="#e05b49" stroke-width="3.5"/>
+  <circle cx="113" cy="44" r="24" fill="#faf3cb"/>
+  <circle cx="119" cy="44" r="15" fill="#1c3426"/>
+  <circle cx="124" cy="37" r="5" fill="#faf3cb" stroke="none"/>
+  <path d="M35 57C8 58 13 36 12 31q29 1 23 26zm2-2q-4-34 28-37-1 27-28 37z" fill="#8bcb4c"/>
+</svg>
+    <h1>Boomslang</h1>
+  </div>
+  <div class="project">
+    <i data-icon="package"></i>
+    <select id="project" aria-label="Project"></select>
+    <i data-icon="down"></i>
+  </div>
+  <div class="actions">
+    <button id="evidence"><i data-icon="document"></i><span>Evidence</span><b id="artifactCount"></b></button>
+    <button id="open"><i data-icon="folder"></i><span>Open scan</span></button>
+    <button id="download" aria-label="Save JSON" title="Save JSON"><i data-icon="save"></i><span>Save JSON</span></button>
+  </div>
+</header>
+<nav id="panes" class="mobile" aria-label="Panels">
+  <button data-pane="symbols"><i data-icon="list"></i>Symbols</button>
+  <button data-pane="workspace"><i data-icon="map"></i>Explore</button>
+  <button data-pane="inspector"><i data-icon="code"></i>Details</button>
+</nav>
+<main data-pane="workspace">
+  <aside id="symbols" aria-label="Symbols">
+    <div class="lookup">
+      <div class="row">
+        <h2>Symbols <span class="count" id="matches"></span></h2>
+        <label class="kind-select">
+          <select id="kind" aria-label="Filter symbols">
+            <option value="">All kinds</option>
+            <option value="function">Functions</option>
+            <option value="spec">Specifications</option>
+            <option value="proof">Proofs</option>
+            <option value="lemma">Lemmas</option>
+            <option value="build">Build settings</option>
+            <option value="clauses">With clauses</option>
+            <option value="missing">No clauses</option>
+            <option value="flags">Review markers</option>
+          </select>
+          <i data-icon="down"></i>
+        </label>
+      </div>
+      <div class="search">
+        <i data-icon="search"></i>
+        <input type="search" id="search" aria-label="Search symbols" placeholder="Search symbols" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </div>
+    </div>
+    <div id="results" class="scroll"></div>
+  </aside>
+  <section id="workspace" aria-label="Repository explorer">
+    <div class="toolbar">
+      <div class="views" role="group" aria-label="Views">
+        <button data-view="map"><i data-icon="map"></i>Map</button>
+        <button data-view="impact"><i data-icon="impact"></i>Impact</button>
+        <button data-view="trust"><i data-icon="trust"></i>Trust <b id="trustCount"></b></button>
+      </div>
+      <div class="history">
+        <button aria-label="Previous symbol" id="back" title="Previous symbol"><i data-icon="back"></i></button>
+        <button aria-label="Next symbol" id="forward" title="Next symbol"><i data-icon="forward"></i></button>
+      </div>
+    </div>
+    <section id="map" aria-label="Inferred relationships">
+      <div class="stage" tabindex="0" aria-label="Scrollable relationship map" role="group">
+        <div id="graph"></div>
+      </div>
+      <div class="map-controls">
+        <div id="key">
+          <span><i></i>Call</span><span><i></i>Spec</span><span><i></i>Proof</span>
+        </div>
+        <div class="zoom">
+          <button id="minus" aria-label="Zoom out"><i data-icon="minus"></i></button>
+          <button id="reset" aria-label="Reset zoom"></button>
+          <button id="plus" aria-label="Zoom in"><i data-icon="plus"></i></button>
+          <button id="fit" aria-label="Fit graph" title="Fit graph"><i data-icon="fit"></i></button>
+        </div>
+      </div>
+    </section>
+    <section id="impact" class="scroll sheet" aria-label="Impact" hidden></section>
+    <section id="trust" class="scroll sheet" aria-label="Trust review" hidden></section>
+  </section>
+  <aside id="inspector" class="scroll" aria-label="Selected symbol"></aside>
+</main>
+<footer>
+  <button id="about"><i data-icon="info"></i>Source map <span class="wide">· Inferred links</span></button>
+  <div id="summary"></div>
+  <button id="digest" title="Show snapshot information"></button>
+</footer>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="modal-head"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="modalBody"></div>
+</dialog>
+<div role="status" id="announce" class="sr"></div>
+<script type="application/json" id="snapshots">[{"schema":"rattle-lens/1","name":"Image pipeline","source_sha256":"a72c0454689c10946ad5a020a0b8aa14dc76c3f421f60268f8db0f1b1cc3406a","evidence_for":"a72c0454689c10946ad5a020a0b8aa14dc76c3f421f60268f8db0f1b1cc3406a","compiler_invoked":false,"focus":14,"summary":{"functions":19,"contracts":11,"clauses":11,"flags":0,"files":7,"links":36,"items":23},"warnings":[],"unresolved":{"logic":17,"call":4},"sources":{"MODULE.bazel":{"text":"module(name = \"rattle_image\")\n\n# Pass --override_module=rattle=/path/to/rattle alongside your toolchain options.\nbazel_dep(name = \"rattle\")\n","sha256":"f00ab8e7205471cba63b5bd498e8f8db0f33f90f60b8f29417b8dd89d29c5426"},"kernels/BUILD.bazel":{"text":"load(\"@rattle//bazel:rules.bzl\", \"rattle_library\")\n\nrattle_library(\n    name = \"image_kernels\",\n    visibility = [\"//visibility:public\"],\n)\n","sha256":"747f58c2074bebb43c285a3c9af8e637414a0087ac7d137be8a20403d72639a0"},"kernels/proofs/Lib.antt":{"text":"from RattleGenerated.Prelude use ThisTarget\nmod proofs ⦃this_target : ThisTarget⦄ where\n\npub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic\n","sha256":"2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4"},"kernels/specs/Lib.antt":{"text":"-- Mathematical duotone specification over unbounded natural numbers.\nfrom Prim.Native.Nat use min, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌/◌\n\n-- Natural subtraction saturates at zero.\nabbrev pub adjusted : (x up down : ℕ) → ℕ\nadjusted x up down = min 255 (x + up) - down\n\nabbrev pub blend : (a b t : ℕ) → ℕ\nblend a b t = ((255 - t) * a + t * b + 127) / 255\n\n-- Map adjusted luma to a gradient, blend with the original, retain alpha.\nabbrev pub duotone : (pixel : ℕ × ℕ × ℕ × ℕ) (low high : ℕ × ℕ × ℕ)\n    (up down strength : ℕ) → ℕ × ℕ × ℕ × ℕ\nduotone pixel low high up down strength =\n    let r = adjusted pixel.0 up down in\n    let g = adjusted pixel.1 up down in\n    let b = adjusted pixel.2 up down in\n    let y = (77 * r + 150 * g + 29 * b + 128) / 256 in\n    (blend pixel.0 (blend low.0 high.0 y) strength,\n     blend pixel.1 (blend low.1 high.1 y) strength,\n     blend pixel.2 (blend low.2 high.2 y) strength,\n     pixel.3)\n","sha256":"7f5903b60f6275452382a0393e5f700e87dadceac041b0b623bf425f71abf3f2"},"kernels/src/lib.rt":{"text":"//! Pure 8-bit image kernels. Contracts use mathematical, unsigned arithmetic.\n//! Each function is total on its entire input type, including the cut at zero.\n\n/// The additive complement of a single channel.\n#[total]\npub fn invert(x: u8) -\u003e u8\n    ensures { result + x ≡ 255 }\n{\n    255 - x\n}\n\n/// Preserve the cutoff itself as a highlight.\n#[total]\npub fn threshold(x: u8, cut: u8) -\u003e u8\n    ensures { (x \u003c cut → result ≡ 0) × (cut ≤ x → result ≡ 255) }\n{\n    if x \u003c cut { 0 } else { 255 }\n}\n\n/// Raise a component, saturating only if the exact sum exceeds 255.\n#[total]\npub fn brighten(x: u8, amount: u8) -\u003e u8\n    ensures { (x + amount ≤ 255 → result ≡ x + amount) × (255 \u003c x + amount → result ≡ 255) }\n{\n    if 255 - x \u003c amount { 255 } else { x + amount }\n}\n\n/// Lower a component, saturating to zero at the black point.\n#[total]\npub fn darken(x: u8, amount: u8) -\u003e u8\n    ensures { (x \u003c amount → result ≡ 0) × (amount ≤ x → result + amount ≡ x) }\n{\n    if x \u003c amount { 0 } else { x - amount }\n}\n\n/// BT.601-inspired integer luma. The weights sum to 256 and ties round up.\n#[total]\npub fn luma(r: u8, g: u8, b: u8) -\u003e u8\n    ensures { result ≡ (77 * r + 150 * g + 29 * b + 128) / 256 }\n{\n    let sum = 77 * (r as u16) + 150 * (g as u16) + 29 * (b as u16);\n    ((sum + 128) / 256) as u8\n}\n\n/// Four equally sized bins, including pure black and pure white.\n#[total]\npub fn poster(x: u8) -\u003e u8\n    ensures { result ≡ (x / 64) * 85 }\n{\n    (x / 64) * 85\n}\n\n/// Invert only channels at or above the supplied cutoff.\n#[total]\npub fn solarize(x: u8, cut: u8) -\u003e u8\n    ensures { (x \u003c cut → result ≡ x) × (cut ≤ x → result + x ≡ 255) }\n{\n    if x \u003c cut { x } else { 255 - x }\n}\n\n/// Integer interpolation between two endpoints. The nearest integer is unique\n/// because the denominator is odd. Weight 0 picks a and weight 255 picks b.\n#[total]\npub fn mix(a: u8, b: u8, weight: u8) -\u003e u8\n    ensures { result ≡ ((255 - weight) * a + weight * b + 127) / 255 }\n{\n    let t = weight as u32;\n    let sum = (255 - t) * (a as u32) + t * (b as u32);\n    ((sum + 127) / 255) as u8\n}\n\n/// Left-edge nearest neighbor. The caller supplies 0 \u003c= i \u003c size for image\n/// coordinates. Zero-sized axes return zero instead of dividing by zero.\n#[total]\npub fn project(i: u16, span: u16, size: u16) -\u003e u32\n    ensures { (size ≡ 0 → result ≡ 0) × (0 \u003c size → result ≡ i * span / size) }\n{\n    if size == 0 {\n        0\n    } else {\n        (i as u32) * (span as u32) / (size as u32)\n    }\n}\n\n/// Apply a saturating lift followed by a saturating reduction.\n#[total]\npub fn adjust(x: u8, up: u8, down: u8) -\u003e u8\n    ensures { result ≡ specs.adjusted x up down }\n{\n    darken(brighten(x, up), down)\n}\n\n/// The complete RGBA duotone operation, including brightness and strength.\n#[total]\npub fn duotone(\n    pixel: (u8, u8, u8, u8),\n    low: (u8, u8, u8),\n    high: (u8, u8, u8),\n    up: u8,\n    down: u8,\n    strength: u8,\n) -\u003e (u8, u8, u8, u8)\n    ensures { result ≡ specs.duotone pixel low high up down strength }\n{\n    let r = adjust(pixel.0, up, down);\n    let g = adjust(pixel.1, up, down);\n    let b = adjust(pixel.2, up, down);\n    let y = luma(r, g, b);\n    let red = mix(low.0, high.0, y);\n    let green = mix(low.1, high.1, y);\n    let blue = mix(low.2, high.2, y);\n    (\n        mix(pixel.0, red, strength),\n        mix(pixel.1, green, strength),\n        mix(pixel.2, blue, strength),\n        pixel.3,\n    )\n}\n","sha256":"0e7ec360ae889be3c7653e7bff45fb78c2f7c0228ddfdb2777d7350a60de6874"},"native/BUILD.bazel":{"text":"load(\"@rattle//bazel:rules.bzl\", \"rattle_binary\")\n\nrattle_binary(\n    name = \"image_pipe\",\n    deps = [\n        \"//kernels:image_kernels\",\n        \"@rattle//library/std\",\n    ],\n)\n","sha256":"d092ede16c8650e28871d1cf30e9c316d95c64fc87a19f89fdf6a5fd5aaf33c0"},"native/src/main.rt":{"text":"//! Raw RGBA adapter. Format in docs/protocol.md. The .rt kernels carry the\n//! functional contracts. This Rust-dialect adapter is checked separately.\n#![dialect(Rust)]\n\nuse image_kernels::{adjust, duotone, invert, luma, mix, poster, project, solarize, threshold};\nuse std::io::{self, Read, Write};\nuse std::process::ExitCode;\n\nconst MAX_PIXELS: usize = 24_000_000;\nconst MAX_SIDE: usize = 16384;\nconst BAYER: [u8; 16] = [\n    8, 136, 40, 168, 200, 72, 232, 104, 56, 184, 24, 152, 248, 120, 216, 88,\n];\n\nstruct Axis {\n    source: usize,\n    origin: usize,\n    span: usize,\n    output: usize,\n}\n\nfn field(h: \u0026[u8], index: usize) -\u003e usize {\n    u16::from_le_bytes([h[index], h[index + 1]]) as usize\n}\n\nfn axis(h: \u0026[u8], i: usize) -\u003e Axis {\n    Axis {\n        source: field(h, 4 + i),\n        origin: field(h, 8 + i),\n        span: field(h, 12 + i),\n        output: field(h, 16 + i),\n    }\n}\n\nfn valid(a: \u0026Axis) -\u003e bool {\n    a.span \u003e 0 \u0026\u0026 a.origin + a.span \u003c= a.source \u0026\u0026 a.source \u003c= MAX_SIDE\n        \u0026\u0026 a.output \u003e 0 \u0026\u0026 a.output \u003c= MAX_SIDE\n}\n\nfn coordinate(a: \u0026Axis, i: usize) -\u003e usize {\n    a.origin + project(i as u16, a.span as u16, a.output as u16) as usize\n}\n\nfn filter(x: u8, y: u8, cut: u8, h: \u0026[u8], c: usize) -\u003e u8 {\n    match h[20] {\n        2 =\u003e y,\n        3 =\u003e invert(x),\n        4 =\u003e threshold(y, h[24]),\n        5 =\u003e poster(x),\n        6 =\u003e solarize(x, h[24]),\n        7 =\u003e if y \u003c cut { h[26 + c] } else { h[29 + c] },\n        _ =\u003e x,\n    }\n}\n\nfn pixel(out: \u0026mut Vec\u003cu8\u003e, data: \u0026[u8], i: usize, cut: u8, h: \u0026[u8]) {\n    if h[20] == 1 {\n        let rgba = (data[i], data[i + 1], data[i + 2], data[i + 3]);\n        let low = (h[26], h[27], h[28]);\n        let high = (h[29], h[30], h[31]);\n        let (r, g, b, a) = duotone(rgba, low, high, h[22], h[23], h[21]);\n        out.push(r);\n        out.push(g);\n        out.push(b);\n        out.push(a);\n        return;\n    }\n    let channels = [\n        adjust(data[i], h[22], h[23]),\n        adjust(data[i + 1], h[22], h[23]),\n        adjust(data[i + 2], h[22], h[23]),\n    ];\n    let y = luma(channels[0], channels[1], channels[2]);\n    for c in 0..3 {\n        let color = filter(channels[c], y, cut, h, c);\n        out.push(mix(data[i + c], color, h[21]));\n    }\n    out.push(data[i + 3]);\n}\n\nfn render(h: \u0026[u8], data: \u0026[u8], cols: \u0026Axis, rows: \u0026Axis) -\u003e Vec\u003cu8\u003e {\n    let mut out = Vec::with_capacity(4 * rows.output * cols.output);\n    for y in 0..rows.output {\n        let row = cols.source * coordinate(rows, y);\n        for x in 0..cols.output {\n            let index = 4 * (row + coordinate(cols, x));\n            pixel(\u0026mut out, data, index, BAYER[(y % 4) * 4 + x % 4], h);\n        }\n    }\n    out\n}\n\nfn main() -\u003e io::Result\u003cExitCode\u003e {\n    let mut input = io::stdin();\n    let mut h = [0u8; 32];\n    input.read_exact(\u0026mut h)?;\n    let cols = axis(\u0026h, 0);\n    let rows = axis(\u0026h, 2);\n    if \u0026h[..4] != b\"RI01\" || h[20] \u003e 7 || (h[22] != 0 \u0026\u0026 h[23] != 0) || h[25] != 0\n        || !valid(\u0026cols) || !valid(\u0026rows) || rows.source * cols.source \u003e MAX_PIXELS\n        || rows.output * cols.output \u003e MAX_PIXELS\n    {\n        eprintln!(\"Invalid Rattle Image frame header\");\n        return Ok(ExitCode::FAILURE);\n    }\n\n    let mut data = vec![0u8; 4 * cols.source * rows.source];\n    input.read_exact(\u0026mut data)?;\n    if input.read(\u0026mut [0u8; 1])? != 0 {\n        eprintln!(\"Trailing data after Rattle Image frame\");\n        return Ok(ExitCode::FAILURE);\n    }\n    let out = render(\u0026h, \u0026data, \u0026cols, \u0026rows);\n    io::stdout().write_all(\u0026out)?;\n    Ok(ExitCode::SUCCESS)\n}\n","sha256":"84849111579295fee11fabe1f00a91d260e75f53a1d7cdf27737871210284723"}},"targets":[{"name":"image_kernels","rule":"rattle_library","line":3,"path":"kernels/BUILD.bazel","dependencies":[]},{"name":"image_pipe","rule":"rattle_binary","line":3,"path":"native/BUILD.bazel","dependencies":["//kernels:image_kernels","@rattle//library/std"]}],"items":[{"kind":"proof","name":"default_tactic","crate":"image_kernels","path":"kernels/proofs/Lib.antt","line":4,"end":4,"qualified":"Rattle.image_kernels.crate.proofs.default_tactic","signature":"pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic","attrs":["default tactic"],"clauses":[],"flags":[],"id":0},{"kind":"spec","name":"adjusted","crate":"image_kernels","path":"kernels/specs/Lib.antt","line":5,"end":6,"qualified":"Rattle.image_kernels.specs.adjusted","signature":"abbrev pub adjusted : (x up down : ℕ) → ℕ","attrs":[],"clauses":[],"flags":[],"id":1},{"kind":"spec","name":"blend","crate":"image_kernels","path":"kernels/specs/Lib.antt","line":8,"end":9,"qualified":"Rattle.image_kernels.specs.blend","signature":"abbrev pub blend : (a b t : ℕ) → ℕ","attrs":[],"clauses":[],"flags":[],"id":2},{"kind":"spec","name":"duotone","crate":"image_kernels","path":"kernels/specs/Lib.antt","line":12,"end":22,"qualified":"Rattle.image_kernels.specs.duotone","signature":"abbrev pub duotone : (pixel : ℕ × ℕ × ℕ × ℕ) (low high : ℕ × ℕ × ℕ)","attrs":[],"clauses":[],"flags":[],"id":3},{"kind":"function","name":"invert","crate":"image_kernels","path":"kernels/src/lib.rt","line":6,"end":10,"qualified":"image_kernels::invert","signature":"pub fn invert(x: u8) -\u003e u8","attrs":["total"],"clauses":[{"kind":"ensures","label":"","line":7,"text":"ensures { result + x ≡ 255 }"}],"flags":[],"id":4},{"kind":"function","name":"threshold","crate":"image_kernels","path":"kernels/src/lib.rt","line":14,"end":18,"qualified":"image_kernels::threshold","signature":"pub fn threshold(x: u8, cut: u8) -\u003e u8","attrs":["total"],"clauses":[{"kind":"ensures","label":"","line":15,"text":"ensures { (x \u003c cut → result ≡ 0) × (cut ≤ x → result ≡ 255) }"}],"flags":[],"id":5},{"kind":"function","name":"brighten","crate":"image_kernels","path":"kernels/src/lib.rt","line":22,"end":26,"qualified":"image_kernels::brighten","signature":"pub fn brighten(x: u8, amount: u8) -\u003e u8","attrs":["total"],"clauses":[{"kind":"ensures","label":"","line":23,"text":"ensures { (x + amount ≤ 255 → result ≡ x + amount) × (255 \u003c x + amount → result ≡ 255) }"}],"flags":[],"id":6},{"kind":"function","name":"darken","crate":"image_kernels","path":"kernels/src/lib.rt","line":30,"end":34,"qualified":"image_kernels::darken","signature":"pub fn darken(x: u8, amount: u8) -\u003e u8","attrs":["total"],"clauses":[{"kind":"ensures","label":"","line":31,"text":"ensures { (x \u003c amount → result ≡ 0) × (amount ≤ x → result + amount ≡ x) }"}],"flags":[],"id":7},{"kind":"function","name":"luma","crate":"image_kernels","path":"kernels/src/lib.rt","line":38,"end":43,"qualified":"image_kernels::luma","signature":"pub fn luma(r: u8, g: u8, b: u8) -\u003e u8","attrs":["total"],"clauses":[{"kind":"ensures","label":"","line":39,"text":"ensures { result ≡ (77 * r + 150 * g + 29 * b + 128) / 256 }"}],"flags":[],"id":8},{"kind":"function","name":"poster","crate":"image_kernels","path":"kernels/src/lib.rt","line":47,"end":51,"qualified":"image_kernels::poster","signature":"pub fn poster(x: u8) -\u003e u8","attrs":["total"],"clauses":[{"kind":"ensures","label":"","line":48,"text":"ensures { result ≡ (x / 64) * 85 }"}],"flags":[],"id":9},{"kind":"function","name":"solarize","crate":"image_kernels","path":"kernels/src/lib.rt","line":55,"end":59,"qualified":"image_kernels::solarize","signature":"pub fn solarize(x: u8, cut: u8) -\u003e u8","attrs":["total"],"clauses":[{"kind":"ensures","label":"","line":56,"text":"ensures { (x \u003c cut → result ≡ x) × (cut ≤ x → result + x ≡ 255) }"}],"flags":[],"id":10},{"kind":"function","name":"mix","crate":"image_kernels","path":"kernels/src/lib.rt","line":64,"end":70,"qualified":"image_kernels::mix","signature":"pub fn mix(a: u8, b: u8, weight: u8) -\u003e u8","attrs":["total"],"clauses":[{"kind":"ensures","label":"","line":65,"text":"ensures { result ≡ ((255 - weight) * a + weight * b + 127) / 255 }"}],"flags":[],"id":11},{"kind":"function","name":"project","crate":"image_kernels","path":"kernels/src/lib.rt","line":75,"end":83,"qualified":"image_kernels::project","signature":"pub fn project(i: u16, span: u16, size: u16) -\u003e u32","attrs":["total"],"clauses":[{"kind":"ensures","label":"","line":76,"text":"ensures { (size ≡ 0 → result ≡ 0) × (0 \u003c size → result ≡ i * span / size) }"}],"flags":[],"id":12},{"kind":"function","name":"adjust","crate":"image_kernels","path":"kernels/src/lib.rt","line":87,"end":91,"qualified":"image_kernels::adjust","signature":"pub fn adjust(x: u8, up: u8, down: u8) -\u003e u8","attrs":["total"],"clauses":[{"kind":"ensures","label":"","line":88,"text":"ensures { result ≡ specs.adjusted x up down }"}],"flags":[],"id":13},{"kind":"function","name":"duotone","crate":"image_kernels","path":"kernels/src/lib.rt","line":95,"end":118,"qualified":"image_kernels::duotone","signature":"pub fn duotone(\n    pixel: (u8, u8, u8, u8),\n    low: (u8, u8, u8),\n    high: (u8, u8, u8),\n    up: u8,\n    down: u8,\n    strength: u8,\n) -\u003e (u8, u8, u8, u8)","attrs":["total"],"clauses":[{"kind":"ensures","label":"","line":103,"text":"ensures { result ≡ specs.duotone pixel low high up down strength }"}],"flags":[],"id":14},{"kind":"function","name":"field","crate":"image_pipe","path":"native/src/main.rt","line":22,"end":24,"qualified":"image_pipe::field","signature":"fn field(h: \u0026[u8], index: usize) -\u003e usize","attrs":["dialect(Rust)"],"clauses":[],"flags":[],"id":15},{"kind":"function","name":"axis","crate":"image_pipe","path":"native/src/main.rt","line":26,"end":33,"qualified":"image_pipe::axis","signature":"fn axis(h: \u0026[u8], i: usize) -\u003e Axis","attrs":["dialect(Rust)"],"clauses":[],"flags":[],"id":16},{"kind":"function","name":"valid","crate":"image_pipe","path":"native/src/main.rt","line":35,"end":38,"qualified":"image_pipe::valid","signature":"fn valid(a: \u0026Axis) -\u003e bool","attrs":["dialect(Rust)"],"clauses":[],"flags":[],"id":17},{"kind":"function","name":"coordinate","crate":"image_pipe","path":"native/src/main.rt","line":40,"end":42,"qualified":"image_pipe::coordinate","signature":"fn coordinate(a: \u0026Axis, i: usize) -\u003e usize","attrs":["dialect(Rust)"],"clauses":[],"flags":[],"id":18},{"kind":"function","name":"filter","crate":"image_pipe","path":"native/src/main.rt","line":44,"end":54,"qualified":"image_pipe::filter","signature":"fn filter(x: u8, y: u8, cut: u8, h: \u0026[u8], c: usize) -\u003e u8","attrs":["dialect(Rust)"],"clauses":[],"flags":[],"id":19},{"kind":"function","name":"pixel","crate":"image_pipe","path":"native/src/main.rt","line":56,"end":79,"qualified":"image_pipe::pixel","signature":"fn pixel(out: \u0026mut Vec\u003cu8\u003e, data: \u0026[u8], i: usize, cut: u8, h: \u0026[u8])","attrs":["dialect(Rust)"],"clauses":[],"flags":[],"id":20},{"kind":"function","name":"render","crate":"image_pipe","path":"native/src/main.rt","line":81,"end":91,"qualified":"image_pipe::render","signature":"fn render(h: \u0026[u8], data: \u0026[u8], cols: \u0026Axis, rows: \u0026Axis) -\u003e Vec\u003cu8\u003e","attrs":["dialect(Rust)"],"clauses":[],"flags":[],"id":21},{"kind":"function","name":"main","crate":"image_pipe","path":"native/src/main.rt","line":93,"end":116,"qualified":"image_pipe::main","signature":"fn main() -\u003e io::Result\u003cExitCode\u003e","attrs":["dialect(Rust)"],"clauses":[],"flags":[],"id":22}],"edges":[{"from":3,"to":1,"kind":"logic","line":15,"basis":"Named AnTT reference","count":3},{"from":3,"to":2,"kind":"logic","line":19,"basis":"Named AnTT reference","count":6},{"from":4,"to":0,"kind":"tactic","line":4,"basis":"Default tactic is available in this crate. Use is unknown.","count":1},{"from":5,"to":0,"kind":"tactic","line":4,"basis":"Default tactic is available in this crate. Use is unknown.","count":1},{"from":6,"to":0,"kind":"tactic","line":4,"basis":"Default tactic is available in this crate. Use is unknown.","count":1},{"from":7,"to":0,"kind":"tactic","line":4,"basis":"Default tactic is available in this crate. Use is unknown.","count":1},{"from":8,"to":0,"kind":"tactic","line":4,"basis":"Default tactic is available in this crate. Use is unknown.","count":1},{"from":9,"to":0,"kind":"tactic","line":4,"basis":"Default tactic is available in this crate. Use is unknown.","count":1},{"from":10,"to":0,"kind":"tactic","line":4,"basis":"Default tactic is available in this crate. Use is unknown.","count":1},{"from":11,"to":0,"kind":"tactic","line":4,"basis":"Default tactic is available in this crate. Use is unknown.","count":1},{"from":12,"to":0,"kind":"tactic","line":4,"basis":"Default tactic is available in this crate. Use is unknown.","count":1},{"from":13,"to":1,"kind":"spec","line":88,"basis":"Named in a contract","count":1},{"from":13,"to":7,"kind":"call","line":90,"basis":"Direct call spelling","count":1},{"from":13,"to":6,"kind":"call","line":90,"basis":"Direct call spelling","count":1},{"from":13,"to":0,"kind":"tactic","line":4,"basis":"Default tactic is available in this crate. Use is unknown.","count":1},{"from":14,"to":3,"kind":"spec","line":103,"basis":"Named in a contract","count":1},{"from":14,"to":13,"kind":"call","line":105,"basis":"Direct call spelling","count":3},{"from":14,"to":8,"kind":"call","line":108,"basis":"Direct call spelling","count":1},{"from":14,"to":11,"kind":"call","line":109,"basis":"Direct call spelling","count":6},{"from":14,"to":0,"kind":"tactic","line":4,"basis":"Default tactic is available in this crate. Use is unknown.","count":1},{"from":16,"to":15,"kind":"call","line":28,"basis":"Direct call spelling","count":4},{"from":18,"to":12,"kind":"call","line":41,"basis":"Call through an explicit import","count":1},{"from":19,"to":4,"kind":"call","line":47,"basis":"Call through an explicit import","count":1},{"from":19,"to":5,"kind":"call","line":48,"basis":"Call through an explicit import","count":1},{"from":19,"to":9,"kind":"call","line":49,"basis":"Call through an explicit import","count":1},{"from":19,"to":10,"kind":"call","line":50,"basis":"Call through an explicit import","count":1},{"from":20,"to":14,"kind":"call","line":61,"basis":"Call through an explicit import","count":1},{"from":20,"to":13,"kind":"call","line":69,"basis":"Call through an explicit import","count":3},{"from":20,"to":8,"kind":"call","line":73,"basis":"Call through an explicit import","count":1},{"from":20,"to":19,"kind":"call","line":75,"basis":"Direct call spelling","count":1},{"from":20,"to":11,"kind":"call","line":76,"basis":"Call through an explicit import","count":1},{"from":21,"to":18,"kind":"call","line":84,"basis":"Direct call spelling","count":2},{"from":21,"to":20,"kind":"call","line":87,"basis":"Direct call spelling","count":1},{"from":22,"to":16,"kind":"call","line":97,"basis":"Direct call spelling","count":2},{"from":22,"to":17,"kind":"call","line":100,"basis":"Direct call spelling","count":2},{"from":22,"to":21,"kind":"call","line":113,"basis":"Direct call spelling","count":1}],"artifacts":[{"kind":"build","name":"image-bazel.log","sha256":"65ddaa22c82d04f239b248a4f614cd5fa0a04d2a44dccba7bd324e6fe71b36d2","text":"OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.\nINFO: Invocation ID: 074c3c01-19aa-4ece-8e05-ac98092a4fc7\nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nAnalyzing: 2 targets (6 packages loaded, 6 targets configured)\nAnalyzing: 2 targets (6 packages loaded, 6 targets configured)\n\nINFO: Analyzed 2 targets (175 packages loaded, 8301 targets configured).\n[34 / 69] [Prepa] Checking the theorem of //kernels:image_kernels.tests ... (2 actions, 0 running)\n[62 / 69] Checking the theorem of //native:image_pipe; 5s disk-cache, processwrapper-sandbox ... (2 actions, 1 running)\n[66 / 69] Checking the verdict of //native:image_pipe; 11s disk-cache, processwrapper-sandbox\nINFO: Found 2 targets...\nINFO: Elapsed time: 76.783s, Critical Path: 47.73s\nINFO: 18 processes: 51 action cache hit, 5 internal, 13 processwrapper-sandbox.\nINFO: Build completed successfully, 18 total actions\n","observations":[{"kind":"Bazel success message","line":16,"text":"INFO: Build completed successfully, 18 total actions"}]}]},{"schema":"rattle-lens/1","name":"Meter fixture","source_sha256":"c6d09beda040de40cc1187921cefabee2f4ce5e5bfb571b3f2bff224d1e39fcf","evidence_for":null,"compiler_invoked":false,"focus":8,"summary":{"functions":4,"contracts":3,"clauses":4,"flags":5,"files":5,"links":5,"items":9},"warnings":[],"unresolved":{"logic":3},"sources":{"BUILD.bazel":{"text":"# A scanner fixture. No native library or executable is supplied.\nload(\"@rattle//bazel:rules.bzl\", \"rattle_library\")\n\nrattle_library(\n    name = \"meter\",\n    axioms = [\"Prim.Axiom.lem\"],\n    unproved = [\"calibration\"],\n    cc_deps = [\":sensor\"],\n)\n","sha256":"aeff81f31d78c2cabc1c267e5bc0ddad7a5e41270b5f560ad53c8e500adbe4ad"},"proofs/Lib.antt":{"text":"-- This deliberate hole models a proof still under review.\nfrom RattleGenerated.Prelude use ThisTarget\nmod proofs ⦃this_target : ThisTarget⦄ where\n\nuse Rattle.meter.crate.needs as needs\npub classify {𝓁} : needs.classify-needs {𝓁}\nclassify = ?remaining\n","sha256":"bb6f5ae8a5edd2cc5342b004367977a5b776e35ebdacf08330340bb7e638a38d"},"specs/Lib.antt":{"text":"from Prim.Native.Nat use ℕ\nfrom native.Bool use ltb\nfrom std.Bool use Bool\n\nabbrev pub is_high : ℕ → Bool\nis_high level = ltb 70 level\n","sha256":"1aad6e5dfe5c214e88957c882d38d58d8c54a64db8085059732640aad28692af"},"src/calibration.rt":{"text":"// This module is listed under unproved in BUILD.bazel.\npub fn baseline() -\u003e u8 {\n    40\n}\n","sha256":"8075b4c1cadb7c806067d55b6f9b93e446468989f7ee4942ba4907a4a866da37"},"src/lib.rt":{"text":"// Source inspection fixture. The C library is deliberately absent.\nmod calibration;\n\nunsafe extern \"C\" {\n    #[total]\n    pub safe fn read_raw() -\u003e u8\n        ensures { result ≤ 100 };\n}\n\n#[total]\npub fn classify(level: u8) -\u003e bool\n    requires { level ≤ 100 }\n    ensures { result ≡ specs.is_high level }\n{\n    level \u003e 70\n}\n\n#[total]\npub fn alarm() -\u003e bool\n    ensures { result ≡ true ⊎ result ≡ false }\n{\n    classify(read_raw())\n}\n","sha256":"4c2653d5f9c58352e8bc94ec7ec6b7ecaf1fb976a49ead01d4a06f1df8e1cf8a"}},"targets":[{"name":"meter","rule":"rattle_library","line":4,"path":"BUILD.bazel","dependencies":[]}],"items":[{"kind":"build","name":"Prim.Axiom.lem","crate":"meter","path":"BUILD.bazel","line":6,"end":6,"qualified":"meter::axioms","signature":"axioms = Prim.Axiom.lem","attrs":[],"clauses":[],"flags":[{"label":"Allowed axiom","detail":"The target allows this assumption. Its use requires a verdict to confirm.","line":6}],"id":0},{"kind":"build","name":"calibration","crate":"meter","path":"BUILD.bazel","line":7,"end":7,"qualified":"meter::unproved","signature":"unproved = calibration","attrs":[],"clauses":[],"flags":[{"label":"Excluded module","detail":"The module is listed as unproved.","line":7}],"id":1},{"kind":"build","name":":sensor","crate":"meter","path":"BUILD.bazel","line":8,"end":8,"qualified":"meter::cc_deps","signature":"cc_deps = :sensor","attrs":[],"clauses":[],"flags":[{"label":"C dependency","detail":"The crate lists a C dependency.","line":8}],"id":2},{"kind":"proof","name":"classify","crate":"meter","path":"proofs/Lib.antt","line":6,"end":7,"qualified":"Rattle.meter.crate.proofs.classify","signature":"pub classify {𝓁} : needs.classify-needs {𝓁}","attrs":[],"clauses":[],"flags":[{"label":"Possible proof hole","detail":"Inspect the unfinished AnTT expression.","line":7}],"id":3},{"kind":"spec","name":"is_high","crate":"meter","path":"specs/Lib.antt","line":5,"end":6,"qualified":"Rattle.meter.specs.is_high","signature":"abbrev pub is_high : ℕ → Bool","attrs":[],"clauses":[],"flags":[],"id":4},{"kind":"function","name":"baseline","crate":"meter","path":"src/calibration.rt","line":2,"end":4,"qualified":"meter::calibration::baseline","signature":"pub fn baseline() -\u003e u8","attrs":[],"clauses":[],"flags":[],"id":5},{"kind":"function","name":"read_raw","crate":"meter","path":"src/lib.rt","line":6,"end":7,"qualified":"meter::read_raw","signature":"pub safe fn read_raw() -\u003e u8","attrs":["total","extern \"C\"","declaration"],"clauses":[{"kind":"ensures","label":"","line":7,"text":"ensures { result ≤ 100 }"}],"flags":[{"label":"Foreign import","detail":"External ABI \"C\". A verified caller relies on its declared contract.","line":6}],"id":6},{"kind":"function","name":"classify","crate":"meter","path":"src/lib.rt","line":11,"end":16,"qualified":"meter::classify","signature":"pub fn classify(level: u8) -\u003e bool","attrs":["total"],"clauses":[{"kind":"requires","label":"","line":12,"text":"requires { level ≤ 100 }"},{"kind":"ensures","label":"","line":13,"text":"ensures { result ≡ specs.is_high level }"}],"flags":[],"id":7},{"kind":"function","name":"alarm","crate":"meter","path":"src/lib.rt","line":19,"end":23,"qualified":"meter::alarm","signature":"pub fn alarm() -\u003e bool","attrs":["total"],"clauses":[{"kind":"ensures","label":"","line":20,"text":"ensures { result ≡ true ⊎ result ≡ false }"}],"flags":[],"id":8}],"edges":[{"from":5,"to":1,"kind":"exclusion","line":7,"basis":"Module prefix matches the build exclusion","count":1},{"from":7,"to":3,"kind":"proof","line":6,"basis":"AnTT declaration matches a function or goal name","count":1},{"from":7,"to":4,"kind":"spec","line":13,"basis":"Named in a contract","count":1},{"from":8,"to":7,"kind":"call","line":22,"basis":"Direct call spelling","count":1},{"from":8,"to":6,"kind":"call","line":22,"basis":"Direct call spelling","count":1}],"artifacts":[]}]</script>
+<script>(() => {
+"use strict"
+const $ = id => document.getElementById(id)
+const all = selector => [...document.querySelectorAll(selector)]
+const compact = matchMedia("(max-width:960px)")
+const stage = document.querySelector(".stage")
+const root = document.querySelector("main")
+const svgNS = "http://www.w3.org/2000/svg"
+const shapes = {
+  package:"M12 3 2.8 8v9l9.2 5 9.2-5V8L12 3Zm0 10L3 8m9 5 9-5m-9 5v9M7.5 5.5l9.2 5",
+  down:"m6 9 6 6 6-6", right:"m9 5 7 7-7 7", search:"M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM16 16l5.2 5.2",
+  document:"M5 2.8h9l5 5V21H5V2.8Zm9 0V8h5M9 12h6m-6 4h6",
+  folder:"M2.5 6q0-1.5 1.6-1.5H10l2 2h8q1.5 0 1.5 1.5v10q0 1.5-1.5 1.5H4q-1.5 0-1.5-1.5V6Zm0 4h19",
+  code:"m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16",
+  save:"M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5",
+  list:"M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2",
+  map:"M3 3h6v5H3zM15 16h6v5h-6zM15 3h6v5h-6ZM9 5.5h6m-9 3v7a3 3 0 0 0 3 3h6",
+  impact:"M12 21.5A9.5 9.5 0 1 1 21.5 12m-4.7 0a4.8 4.8 0 1 0-4.8 4.8M12 12l9 9m-5.5 0H21v-5.5",
+  trust:"m12 2 9 4v5q0 6-9 11-9-5-9-11V6Zm0 5v5m0 4v.2",
+  back:"M20 12H4m7-7-7 7 7 7", forward:"M4 12h16m-7-7 7 7-7 7",
+  minus:"M5 12h14", plus:"M5 12h14M12 5v14", fit:"M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5",
+  info:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v5m0-9v.1",
+  close:"M5 5l14 14M19 5 5 19",
+  function:"M4 12h10M5 20h2q2 0 3-5l2-7q1-4 3-4h2M15 14l5 6m0-6-5 6",
+  spec:"M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4",
+  proof:"m12 2 9 10-9 10-9-10 9-10Zm-3.8 10 2.5 2.5 5-5",
+  build:"m12 3 10 17H2L12 3Zm0 6v5m0 3v.1", lemma:"M5 4h14v16H5zm4 4h6m-6 4h4",
+}
+function el(tag, cls, content) {
+  const node = document.createElement(tag)
+  if (cls) node.className = cls
+  if (content !== undefined) node.textContent = String(content)
+  return node
+}
+function svg(tag, values) {
+  const n = document.createElementNS(svgNS, tag)
+  for (const [key,value] of Object.entries(values)) n.setAttribute(key, value)
+  return n
+}
+function icon(name) {
+  const container = el("i")
+  const drawing = svg("svg", {viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":1.8,
+    "stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"})
+  drawing.append(svg("path",{d:shapes[name]}))
+  container.append(drawing)
+  return container
+}
+function button(label, cls, handler, symbol) {
+  const node = el("button",cls)
+  if (symbol) node.append(icon(symbol))
+  if (label) node.append(label)
+  node.addEventListener("click", handler)
+  return node
+}
+const kindNames = {function:"Function",spec:"Specification",proof:"Proof",lemma:"Lemma",build:"Build setting"}
+const edgeNames = {call:"Calls",spec:"Spec",logic:"References",proof:"Proof",tactic:"Available",exclusion:"Excluded",allow:"Allowed"}
+const glyphs = {function:"ƒ",spec:"S",proof:"P",build:"!",lemma:"L"}
+const glyph = item => {
+  const n = el("i","glyph "+item.kind,glyphs[item.kind])
+  n.setAttribute("aria-hidden","true")
+  return n
+}
+const count = n => el("span","count",n.toLocaleString("en-US"))
+const locate = item => item.path + ":" + item.line
+const titleFor = item => kindNames[item.kind] + " " + item.name
+const show = (n,on) => n.hidden = !on
+const pressed = (node,yes) => node.setAttribute("aria-pressed",String(yes))
+const byID = id => data.items[id]
+const hasClauses = item => item.clauses.some(c => c.kind !== "prove")
+const heading = (text, amount) => {
+  const node = el("h3","",text)
+  if (amount !== undefined) node.append(count(amount))
+  return node
+}
+const views = all("[data-view]")
+const panes = all("#panes button")
+const snapshots = JSON.parse($("snapshots").textContent)
+let data, incoming, outgoing, selected, history, cursor, view, direction, limit, zoom
+const size = n => n.toLocaleString("en-US")
+all("i[data-icon]").forEach(i => i.append(...icon(i.dataset.icon).childNodes))
+for (const id of ["evidence","open"]) $(id).title=$(id).querySelector("span").textContent
+function activate(index, initial) {
+  data = snapshots[index]
+  incoming = data.items.map(() => [])
+  outgoing = data.items.map(() => [])
+  for (const e of data.edges) {
+    incoming[e.to].push(e)
+    outgoing[e.from].push(e)
+  }
+  $("project").value = String(index)
+  selected = initial ?? data.focus
+  cursor = 0
+  history = [selected]
+  limit = 150
+  view = "map"
+  zoom = 1
+  direction = "in"
+  $("search").value = ""
+  $("kind").value = ""
+  const stats = data.summary
+  $("trustCount").textContent = size(stats.flags)
+  $("trustCount").classList.toggle("on", stats.flags > 0)
+  $("artifactCount").textContent = data.artifacts.length
+  $("summary").textContent = size(stats.functions)+" functions   ·   "+size(stats.contracts)+" with clauses   ·   "+size(stats.links)+" links"
+  $("digest").textContent = "SHA-256 " + data.source_sha256.slice(0,9)
+  document.title = data.name + " · Boomslang · Rattle Lens"
+  pane("workspace")
+  refresh()
+}
+function pane(name) {
+  root.dataset.pane = name
+  for (const b of panes) pressed(b,b.dataset.pane === name)
+  if (name === "workspace" && view === "map" && byID(selected)) draw()
+}
+function navigate(id, add=true) {
+  if (id === selected && add && root.dataset.pane === "workspace" && view === "map") {
+    if (compact.matches) pane("inspector")
+    else sourceModal(byID(id))
+    return
+  }
+  if (id !== selected && add) {
+    history = history.slice(0,cursor+1)
+    history.push(id)
+    cursor++
+  }
+  selected = id
+  view = "map"
+  pane("workspace")
+  refresh()
+  $("announce").textContent = "Selected " + titleFor(byID(id))
+}
+function refresh() {
+  $("back").disabled = cursor === 0
+  $("forward").disabled = cursor+1 === history.length
+  listItems(true)
+  inspect()
+  switchView(view)
+}
+function switchView(key) {
+  view = key
+  for (const b of views) {
+    pressed(b,b.dataset.view === key)
+    show($(b.dataset.view), b.dataset.view === key)
+  }
+  if (key === "map") draw()
+  if (key === "impact") impact()
+  if (key === "trust") trust()
+}
+function listItems(reveal=false) {
+  const result = $("results")
+  const oldScroll = result.scrollTop
+  const kind = $("kind").value
+  const q = $("search").value.toLowerCase().trim()
+  const filtered = data.items.filter(item => {
+    if (kind === "flags" && !item.flags.length) return false
+    if ((kind === "missing" || kind === "clauses") && (item.kind !== "function" || (kind === "missing") === hasClauses(item))) return false
+    if (kind && kindNames[kind] && item.kind !== kind) return false
+    return !q || [item.qualified,item.path,item.name,item.signature,...item.clauses.map(c=>c.text),...item.flags.map(f=>f.label)]
+      .some(s => s.toLowerCase().includes(q))
+  })
+  filtered.sort((a,b) => Number(b.kind==="function")-Number(a.kind==="function") || a.path.localeCompare(b.path) || a.line-b.line)
+  $("matches").textContent = size(filtered.length)
+  result.replaceChildren()
+  if (!filtered.length) {
+    const empty = el("div","no-results","No matching symbols")
+    empty.append(button("Clear filters","more",()=>{
+      $("kind").value = ""
+      $("search").value = ""
+      listItems()
+      $("search").focus()
+    }))
+    result.append(empty)
+    return
+  }
+  const groups = new Map()
+  let visible
+  const slice = filtered.slice(0,limit)
+  if (reveal && !slice.includes(byID(selected)) && filtered.includes(byID(selected))) slice.unshift(byID(selected))
+  for (const item of slice) {
+    let group = groups.get(item.path)
+    if (!group) {
+      const name = item.kind==="function" ? item.crate : item.path.split("/").slice(-2).join("/")
+      group = el("div","group")
+      group.title = item.path
+      const caption = el("div","group-name")
+      caption.append(icon("folder"),el("span","ell",name))
+      group.append(caption)
+      groups.set(item.path,group)
+      result.append(group)
+    }
+    const b = button("","result",()=>navigate(item.id))
+    b.title = item.qualified + " · " + locate(item)
+    b.append(el("span","sr",kindNames[item.kind]+" "))
+    b.append(glyph(item),el("span","ell",item.name))
+    if (item.flags.length) {
+      const mark = icon("build")
+      mark.className = "has-marker"
+      b.append(mark)
+    }
+    if (item.id === selected) {
+      b.setAttribute("aria-current","true")
+      visible = b
+    }
+    group.append(b)
+  }
+  if (filtered.length>limit) result.append(button("Show more","more",()=>{ limit+=150; listItems() }))
+  result.scrollTop = oldScroll
+  if (reveal && visible) visible.scrollIntoView({block:"nearest"})
+}
+function ordered(edges) {
+  const rank = ["call","spec","logic","proof","tactic","allow","exclusion"]
+  return edges.slice().sort((a,b)=>rank.indexOf(a.kind)-rank.indexOf(b.kind))
+}
+function draw() {
+  if (view !== "map" || !stage.clientWidth) return
+  const graph = $("graph")
+  const active = byID(selected)
+  graph.replaceChildren()
+  if (!active) {
+    graph.append(el("p","no-results","No declarations found. See Trust for project information."))
+    return
+  }
+  const w = stage.clientWidth, h = stage.clientHeight
+  const vertical = w < 565
+  const left = ordered(incoming[selected]).slice(0,30)
+  const right = ordered(outgoing[selected]).slice(0,30)
+  const multiplier = zoom
+  const cardWidth = vertical ? Math.max(137,Math.min(190,(w-58)/2)) : Math.max(138,Math.min(200,(w-40)/3.78))
+  const cardHeight = vertical ? 56 : 70
+  const gap = vertical ? 10 : 19
+  const stride = cardHeight+gap
+  const perRow = vertical ? 2 : 1
+  const extent = edges => Math.ceil(edges.length / perRow)*stride
+  const contentHeight = vertical ? 130+cardHeight+extent(left)+extent(right) : Math.max(extent(left),extent(right),cardHeight)+100
+  const width = Math.max(w/zoom,vertical?2*cardWidth+46:cardWidth*3+146)
+  const height = Math.max(h/zoom,contentHeight)
+  const cx=width/2
+  const top = (height-contentHeight)/2
+  const cy=vertical ? top+extent(left)+65+cardHeight/2 : (height+28)/2
+  const toPx = value => value*multiplier+"px"
+  graph.style.setProperty("--scale",multiplier)
+  graph.style.width = toPx(width)
+  graph.style.height = toPx(height)
+  const canvas = svg("svg", {viewBox:"0 0 "+width+" "+height,width:width*multiplier,height:height*multiplier,"aria-hidden":"true"})
+  graph.append(canvas)
+  function place(node,x,y,wide=cardWidth,tall=cardHeight) {
+    Object.assign(node.style,{width:toPx(wide),height:toPx(tall),left:toPx(x-wide/2),top:toPx(y-tall/2)})
+    graph.append(node)
+  }
+  function label(text,x,y) {
+    place(el("div","graph-label eyebrow",text),x,y,Math.max(cardWidth,135),16)
+  }
+  function card(item,x,y,e,center=false) {
+    const b=button("","node "+item.kind+(center?" center":"")+(item.flags.length?" flagged":""),()=>navigate(item.id))
+    const text = item.kind === "spec" ? "Spec" : item.name === "default_tactic" ? "Tactic" : kindNames[item.kind]
+    const caption = el("div","node-type")
+    caption.append(icon(item.flags.length?"build":item.kind),text)
+    if (e && e.count>1) caption.append(el("strong","","×"+e.count))
+    if (center) b.setAttribute("aria-current","true")
+    if (center) b.setAttribute("aria-description","Show details")
+    b.title = item.qualified + (e?" · "+e.basis:" · View source")
+    const name=el("span","node-name ell",item.name)
+    b.append(caption,name)
+    if (center) b.append(el("span","sr"," · Show details"))
+    b.style.paddingInline=toPx(vertical?10:Math.max(9,cardWidth/12))
+    place(b,x,y)
+  }
+  function color(e) {
+    return {call:"#8670cc",spec:"#16876f",logic:"#16876f",proof:"#b77919",tactic:"#b77919",
+      exclusion:"#bd5524",allow:"#bd5524"}[e.kind]
+  }
+  function wire(e, x, y, direction) {
+    const sign = direction==="in"?-1:1
+    let x1,x2,y1,y2,d
+    if (vertical) {
+      x1=cx
+      y1=cy+sign*cardHeight/2
+      x2=x+(cx>x ? 1:-1)*cardWidth/2
+      y2=y
+      if (x===cx) {
+        x2=x
+        y2=y-sign*cardHeight/2
+        d="M"+x1+" "+y1+"V"+y2
+      } else {
+        d="M"+x1+" "+y1+"V"+(y2-8*sign)+"Q"+x1+" "+y2+" "+(x1+(x<x1?-8:8))+" "+y2+"H"+x2
+      }
+    } else {
+      x1=cx+sign*cardWidth/2
+      x2=x-sign*cardWidth/2
+      y1=cy
+      y2=y
+      const a=x1+(x2-x1)*.53,b=x2-(x2-x1)*.53
+      d="M"+x1+" "+y1+"C"+a+" "+y1+" "+b+" "+y2+" "+x2+" "+y2
+    }
+    const stroke = color(e)
+    const dashed = e.kind==="call"?"none":e.kind==="spec"||e.kind==="logic"?"6 4":"1 4"
+    const wirePath = svg("path",{d,fill:"none",stroke,"stroke-width":1.85,"stroke-dasharray":dashed,"stroke-linecap":"round"})
+    canvas.append(wirePath,svg("circle",{cx:x2,cy:y2,r:4,fill:stroke}))
+  }
+  function column(edges,direction) {
+    const inwards=direction==="in"
+    const colCenter = vertical?cx:cx+(inwards?-1:1)*(width-cardWidth-48)/2
+    const text = inwards ? "Used by" : "Depends on"
+    const actual = (inwards?incoming:outgoing)[selected].length
+    const amount = actual>edges.length?edges.length+"/"+actual:actual
+    if (!vertical) {
+      label(text+" · "+amount,colCenter,top+27)
+      if (!edges.length) place(el("span","graph-empty","No local links"),colCenter,cy,cardWidth,18)
+    } else {
+      label(text+" · "+amount,cx,inwards?top+15:cy+cardHeight/2+29)
+    }
+    edges.forEach((edge,index)=>{
+      const single = edges.length===1
+      const x=vertical ? single?cx:cx+(index%2===0?-1:1)*(cardWidth/2+14) : colCenter
+      const y=vertical
+        ? (inwards ? top+38 : cy+cardHeight/2+51) + cardHeight/2+Math.floor(index/2)*stride
+        : cy+(index-(edges.length-1)/2)*stride
+      const target=byID(inwards?edge.from:edge.to)
+      wire(edge,x,y,direction)
+      card(target,x,y,edge)
+    })
+  }
+  column(left,"in")
+  column(right,"out")
+  if (!vertical) label("Selected",cx,top+27)
+  card(active,cx,cy,null,true)
+  $("reset").textContent = Math.round(zoom*100)+"%"
+  $("reset").setAttribute("aria-label", "Reset zoom · "+$("reset").textContent)
+  $("minus").disabled=zoom<=.55
+  $("plus").disabled=zoom>=1.65
+  stage.classList.toggle("movable",graph.offsetWidth>w+1||graph.offsetHeight>h+1)
+  stage.scrollLeft=(graph.offsetWidth-w)/2
+  stage.scrollTop=Math.max(0,cy*zoom-h/2)
+  if (Math.abs(graph.offsetHeight-h)<20) stage.scrollTop=0
+  $("fit").onclick=()=>{ zoom=Math.max(.55,Math.min(1,h/contentHeight,w/(vertical?2*cardWidth+46:3*cardWidth+146))); draw() }
+}
+function codeBlock(text,contract=false) {
+  const pre=el("pre","code"+(contract?" contract":""))
+  const parts=text.split(/(\b(?:unsafe|async|pub|fn|requires|ensures|panics_only_if|always|total_if|canceled|spec|prove|u8|u16|u32|u64|usize|bool|i32|i64)\b)/g)
+  for (let i=0;i<parts.length;i++) {
+    const part=parts[i]
+    if (i%2) pre.append(el("span",/^(?:[ui]\d|usize|bool)/.test(part)?"datatype":"keyword",part))
+    else pre.append(part)
+  }
+  return pre
+}
+function showEdges(parent, edges, title, key) {
+  if (!edges.length) return
+  const group=el("section")
+  group.append(heading(title,edges.length))
+  const list=el("div","links")
+  let offset=0
+  const chunk=()=>{
+    const end=Math.min(edges.length,offset+60)
+    for (; offset<end;offset++) {
+      const e = edges[offset]
+      const target = byID(e[key])
+      const b=button("","link",()=>navigate(target.id))
+      const repeat=e.count>1?" ×"+e.count:""
+      b.title=e.basis+" · "+locate(target)
+      b.append(glyph(target),el("code","ell",target.name),el("small","",edgeNames[e.kind]+repeat))
+      list.append(b)
+    }
+    if (offset<edges.length) {
+      const b=button("Show more","more",()=>{b.remove();chunk()})
+      list.append(b)
+    }
+  }
+  chunk()
+  group.append(list)
+  parent.append(group)
+}
+function inspect() {
+  const item=byID(selected), side=$("inspector")
+  side.replaceChildren()
+  side.scrollTop=0
+  if (!item) {
+    side.append(el("p","no-results","No selected symbol"))
+    return
+  }
+  const top = el("section",item.kind)
+  const kind = el("div","category")
+  kind.append(icon(item.kind),kindNames[item.kind]+" · "+(item.kind==="function"?"Rattle":item.kind==="build"?"Project":"AnTT"))
+  const path=button("","path",()=>sourceModal(item),"document")
+  path.append(el("span","",locate(item)))
+  top.append(kind,el("h2","symbol-name",item.name),path)
+  if (item.attrs.length) {
+    const attrs=el("div","attrs")
+    for (const name of item.attrs) attrs.append(el("span","",name))
+    top.append(attrs)
+  }
+  for (const flag of item.flags) {
+    const note=el("div","warning")
+    note.append(el("strong","",flag.label),flag.detail)
+    top.append(note)
+  }
+  side.append(top)
+  const definition=el("section")
+  const sig=item.signature.trim().replace(/\n\s*/g," ").replace(/,\s*\)/g,")")
+  definition.append(heading(item.kind==="function"?"Signature":"Declaration"), codeBlock(sig))
+  if (item.kind==="function") {
+    const clauses=item.clauses.filter(c=>c.kind!=="prove")
+    const title=heading("Contract",clauses.length)
+    title.style.marginTop="20px"
+    definition.append(title)
+    if (!clauses.length) definition.append(el("p","note","No explicit clauses in this declaration. Language defaults may still apply."))
+    for (const c of clauses) definition.append(codeBlock(c.text,true))
+    const inline=item.clauses.filter(c=>c.kind==="prove")
+    if (inline.length) {
+      const title=heading("Inline goals",inline.length)
+      title.style.marginTop="20px"
+      definition.append(title)
+      for (const c of inline) definition.append(codeBlock(c.text))
+    }
+  }
+  definition.append(button("View source","outline button-block",()=>sourceModal(item),"code"))
+  side.append(definition)
+  showEdges(side,ordered(outgoing[selected]),"Depends on","to")
+  showEdges(side,ordered(incoming[selected]),"Used by","from")
+  const foot=el("section","explain")
+  foot.textContent="Links are inferred from source. A matching proof name or default tactic cannot establish that a proof ran."
+  side.append(foot)
+}
+function dataRow(item, primary, secondary, click=()=>navigate(item.id)) {
+  const row=button("","data-row "+item.kind,click)
+  const content=el("span")
+  content.append(el("strong","",primary),el("small","",secondary))
+  row.append(glyph(item),content,icon("right"))
+  return row
+}
+function impact() {
+  const sheet=$("impact")
+  sheet.replaceChildren()
+  sheet.scrollTop=0
+  const active = byID(selected)
+  if (!active) {sheet.append(el("p","note","No symbol selected."));return}
+  const reverse = direction==="in"
+  const toggle = el("div","segment")
+  for (const [dir,text] of [["in","Used by"],["out","Depends on"]]) {
+    const btn = button(text,"",()=>{direction=dir;impact()})
+    pressed(btn,dir===direction)
+    toggle.append(btn)
+  }
+  sheet.append(el("h2","",active.name),
+    el("p","note",reverse?"Follow direct and indirect users of this symbol. Select a row to inspect it on the map.":
+      "Follow dependencies through calls, specifications, explicit proof links and build settings."),
+    toggle)
+  const queue = [selected], parent = new Map([[selected,null]]), depths = new Map([[selected,0]])
+  for (let i=0;i<queue.length;i++) {
+    const id=queue[i]
+    for (const e of (reverse?incoming:outgoing)[id]) {
+      if (e.kind==="tactic") continue
+      const other=reverse?e.from:e.to
+      if (parent.has(other)) continue
+      parent.set(other,id)
+      depths.set(other,depths.get(id)+1)
+      queue.push(other)
+    }
+  }
+  const table=el("div","table")
+  let start=1
+  const more=button("Show more","more",()=>renderRows())
+  function renderRows() {
+    const end=Math.min(start+100,queue.length)
+    for (;start<end;start++) {
+      const id=queue[start]
+      const path=[]
+      let step=id
+      while (step!==null && path.length<9) {
+        path.push(byID(step).name)
+        step=parent.get(step)
+      }
+      if (step!==null) path.push("…")
+      const crumb=(reverse?path:path.reverse()).join(" → ")
+      const depth=depths.get(id)
+      const row=dataRow(byID(id),byID(id).name+" · "+(depth===1?"Direct":depth+" steps"),crumb)
+      row.title=byID(id).qualified
+      table.append(row)
+    }
+    show(more,start<queue.length)
+  }
+  sheet.append(heading(reverse?"Potentially affected":"Reachable symbols",queue.length-1))
+  if (queue.length>1) {sheet.append(table,more);renderRows()}
+  else sheet.append(el("p","note","No local paths found in this direction."))
+  sheet.append(heading("How to read a path"),el("p","note","Each row shows one shortest path in the source map. Tactic availability is omitted. The compiler may use different dependencies."))
+}
+function trust() {
+  const sheet=$("trust")
+  sheet.replaceChildren()
+  sheet.scrollTop=0
+  sheet.append(el("h2","","Trust review"),
+    el("p","note","Review declared assumptions, exclusions and open proof text. These source markers do not determine the outcome of a build."),
+    heading("Source markers",data.summary.flags))
+  const table=el("div","table")
+  for (const item of data.items) for (const flag of item.flags) {
+    const b=dataRow(item,flag.label+" · "+item.name,flag.detail+" "+item.path+":"+flag.line)
+    b.classList.add("flagged")
+    table.append(b)
+  }
+  if (table.childElementCount) sheet.append(table)
+  else sheet.append(el("p","note","No recognized markers in this snapshot. External dependencies and generated code still need review."))
+  if (data.targets.length) {
+    sheet.append(heading("Build targets",data.targets.length))
+    const targets=el("div","table")
+    for (const target of data.targets) {
+      const file={...target,kind:"build",end:target.line,qualified:target.name}
+      const deps = target.dependencies.length ? target.dependencies.join(" · ") : "No literal deps listed"
+      targets.append(dataRow(file,target.name, target.rule+" · "+deps,()=>sourceModal(file)))
+    }
+    sheet.append(targets)
+  }
+  if (data.warnings.length) {
+    sheet.append(heading("Scan warnings",data.warnings.length))
+    for (const w of data.warnings) sheet.append(el("p","warning",w))
+  }
+  sheet.append(heading("Compiler evidence",data.artifacts.length),
+    el("p","note","Artifacts stay separate from the source graph. Inspect the raw log and the toolchain assumptions before relying on a result."),
+    button("Inspect evidence","outline button-block",evidenceModal,"document"))
+}
+function modal(title,kind="") {
+  const dialog=$("dialog")
+  dialog.className=kind
+  $("dialogTitle").textContent = title
+  const body = $("modalBody")
+  body.replaceChildren()
+  if (!dialog.open) dialog.showModal()
+  body.scrollTop=0
+  return body
+}
+function sourceModal(item) {
+  const body=modal(item.path,"source")
+  const lines=data.sources[item.path].text.split("\n")
+  const jump=el("div","jump")
+  const fileItems=data.items.filter(i=>i.path===item.path)
+  const select=el("select")
+  select.setAttribute("aria-label","Jump to symbol")
+  select.append(new Option("Jump to symbol",""))
+  for (const sym of fileItems) select.append(new Option(sym.name+" · "+sym.line,sym.id))
+  if (item.id!==undefined) select.value=String(item.id)
+  select.onchange=()=>{if (select.value!=="") sourceModal(byID(Number(select.value)))}
+  jump.append(select,button("On map","",()=>{
+    $("dialog").close()
+    if (item.id===selected) {switchView("map");pane("workspace")}
+    else navigate(item.id)
+  },"map"))
+  show(jump.lastElementChild,item.id!==undefined)
+  body.append(jump)
+  const chunk=500
+  let top=Math.max(0,item.line-1-100)
+  let bottom=Math.min(lines.length,top+chunk)
+  const code=el("div")
+  const before=button("Load preceding lines","more",()=>{
+    const old=code.offsetHeight
+    top=Math.max(0,top-chunk)
+    render()
+    body.scrollTop+=code.offsetHeight-old
+  })
+  const after=button("Load following lines","more",()=>{
+    bottom=Math.min(lines.length,bottom+chunk)
+    render()
+  })
+  body.append(before,code,after)
+  function render() {
+    code.replaceChildren()
+    for (let index=top;index<bottom;index++) {
+      const line = index+1
+      const row=el("pre",line>=item.line && line<=item.end?"highlight":"")
+      row.append(el("span","ln",line),lines[index]||" ")
+      code.append(row)
+    }
+    show(before,top>0)
+    show(after,bottom<lines.length)
+  }
+  render()
+  const match=code.querySelector(".highlight")
+  if (match && match.getBoundingClientRect().top>body.getBoundingClientRect().top+body.clientHeight*.56)
+    body.scrollTop+=match.getBoundingClientRect().top-body.getBoundingClientRect().top-68
+}
+function evidenceModal() {
+  const body=modal("Compiler evidence")
+  body.append(heading("Source snapshot"),
+    el("p","",data.name+" · "+data.summary.files+" files. This map was inferred without invoking Rattle."),
+    el("p","digest-text","SHA-256  "+data.source_sha256))
+  body.append(heading("Attached artifacts",data.artifacts.length))
+  if (!data.artifacts.length) {
+    body.append(el("p","","No build log or verdict artifact is attached. The graph makes no claim that any proof passed."),
+      el("pre","code","rattle-lens . --build-log build.log --html lens.html"),
+      el("p","","Use --axioms for a text .verdict.axioms file. Use --evidence-for with the source digest recorded at build time."))
+  } else {
+    body.append(el("p","",data.evidence_for?
+      "The supplied digest matches this scan. Lens cannot authenticate artifact contents, target selection or build settings.":
+      "No source digest was supplied for these artifacts. They may describe different files or earlier revisions."))
+    for (const artifact of data.artifacts) {
+      body.append(heading(artifact.name),el("p","digest-text","SHA-256  "+artifact.sha256))
+      for (const row of artifact.observations.slice(0,24))
+        body.append(el("p","",row.kind+" · Line "+row.line),el("pre","code",row.text))
+      if (artifact.observations.length>24) body.append(el("p","","Showing 24 observations. See the full text below."))
+      const details=el("details")
+      details.append(el("summary","","Read artifact text"),el("pre","code",artifact.text || "(empty file)"))
+      body.append(details)
+    }
+  }
+  body.append(heading("Scope"),el("p","","A successful build message can come from a partial or unproved build. Even a verified program depends on its toolchain and environment. Check the original run before drawing conclusions."))
+}
+function about() {
+  const body=modal("Reading this map")
+  const missing=Object.entries(data.unresolved).map(([name,total])=>name+" "+size(total)).join(" · ")
+  body.append(heading("Follow the links"),
+    el("p","","Select a symbol in the map to focus it. Select the center symbol for source. The outer columns show up to 30 links per side. The detail panel lists all direct links. Repetition counts refer to matching spellings."),
+    el("p","","Purple lines indicate calls. Green dashes connect contracts and AnTT definitions. Gold dots indicate proof names or an available tactic. Orange dots mark a build exclusion or a declared allowance."),
+    heading("What was inferred"),
+    el("p","","These links use names in the source. They may miss method dispatch, imports, generic code and generated proof goals. A default tactic may be unused. The Impact view follows potential paths and excludes tactic availability."),
+    el("p","",missing?"Unlinked reference counts · "+missing:"No unresolved reference candidates were recorded."),
+    heading("What was read"),
+    el("p","",data.summary.files+" files · "+data.summary.items+" symbols · "+data.summary.clauses+" written clauses. An unannotated function can still have implicit requirements. Files can include inactive code."),
+    el("p","","Use Trust to inspect foreign contracts, build exclusions and scanner warnings. Use Evidence to read attached build records. Rattle Lens never executes source files or verifies proofs."),
+    button("Inspect evidence","outline",evidenceModal,"document"))
+}
+function validate(record) {
+  const assert = ok => { if (!ok) throw Error("This file is not a supported Rattle Lens snapshot.") }
+  const string = s => typeof s==="string"
+  const list = (a,fn) => Array.isArray(a)&&a.every(fn)
+  const natural = n => Number.isSafeInteger(n) && n>=0
+  const object = d => d!==null && typeof d==="object" && !Array.isArray(d)
+  const hash = s => string(s) && /^[0-9a-f]{64}$/.test(s)
+  const has = (d,key) => Object.prototype.hasOwnProperty.call(d,key)
+  assert(object(record) && record.schema==="rattle-lens/1" && string(record.name) && hash(record.source_sha256))
+  assert(!record.compiler_invoked && (record.evidence_for===null || record.evidence_for===record.source_sha256))
+  assert(object(record.summary) && object(record.sources) && object(record.unresolved))
+  assert(["files","functions","contracts","clauses","items","flags","links"].every(k=>natural(record.summary[k])))
+  assert(Object.values(record.sources).every(s=>object(s) && string(s.text) && hash(s.sha256)))
+  assert(Object.values(record.unresolved).every(natural) && list(record.warnings,string))
+  const point = s => object(s) && string(s.path) && has(record.sources,s.path) && natural(s.line) && s.line>0
+  assert(list(record.items,(i,id)=>point(i) && i.id===id && has(kindNames,i.kind) && natural(i.end) && i.end>=i.line &&
+    [i.name,i.qualified,i.signature,i.crate,i.kind].every(string) && list(i.attrs,string) &&
+    list(i.flags,f=>object(f)&&string(f.label)&&string(f.detail)&&natural(f.line)) &&
+    list(i.clauses,c=>object(c)&&string(c.kind)&&string(c.text)&&natural(c.line))))
+  const validId=id=>natural(id)&&id<record.items.length
+  assert((!record.items.length&&record.focus===null)||validId(record.focus))
+  assert(list(record.edges,e=>object(e)&&validId(e.from)&&validId(e.to)&&string(e.kind)&&has(edgeNames,e.kind)&&
+    natural(e.line)&&string(e.basis)&&natural(e.count)))
+  assert(list(record.targets,t=>point(t)&&string(t.name)&&string(t.rule)&&list(t.dependencies,string)))
+  assert(list(record.artifacts,a=>object(a)&&string(a.name)&&string(a.text)&&hash(a.sha256)&&
+    list(a.observations,o=>object(o)&&natural(o.line)&&string(o.text)&&string(o.kind))))
+  assert(record.summary.items===record.items.length && record.summary.files===Object.keys(record.sources).length &&
+    record.summary.links===record.edges.length && record.summary.flags===record.items.reduce((n,i)=>n+i.flags.length,0))
+}
+function projectOptions() {
+  $("project").replaceChildren(...snapshots.map((snapshot,i)=>new Option(snapshot.name,i)))
+  $("project").disabled=snapshots.length===1
+}
+function openScan() {
+  const body=modal("Open a local scan")
+  const input=el("input")
+  input.type="file"
+  input.accept=".json,application/json"
+  input.setAttribute("aria-label","Choose a scan JSON")
+  const error=el("p","warning")
+  error.setAttribute("role","alert")
+  error.hidden=true
+  body.append(el("p","","Run the CLI on a project directory. Choose the resulting JSON file to add it to this session."),
+    el("pre","code","python3 -m rattle_lens path/to/project --json map.json"),
+    el("p","","The file stays in this browser. Each snapshot includes source code and any supplied build logs. Check the contents before sharing."),
+    input,error)
+  input.onchange=async()=>{
+    const file=input.files[0]
+    if (!file) return
+    try {
+      if (file.size>64*1024*1024) throw Error("Choose a JSON file under 64 MiB, or generate HTML with --html.")
+      const scan=JSON.parse(await file.text())
+      validate(scan)
+      snapshots.push(scan)
+      projectOptions()
+      $("dialog").close()
+      activate(snapshots.length-1)
+    } catch {
+      error.textContent="Cannot read this scan. Choose a Rattle Lens JSON file of up to 64 MiB."
+      error.hidden=false
+    }
+  }
+}
+function download() {
+  const payload=JSON.stringify({...data,focus:selected},null,2)+"\n"
+  const file=new Blob([payload],{type:"application/json"})
+  const link=el("a")
+  link.href=URL.createObjectURL(file)
+  link.download="rattle-lens.json"
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+$("project").onchange=()=>activate(Number($("project").value))
+$("kind").onchange=$("search").oninput=()=>{limit=150; $("results").scrollTop=0;listItems()}
+$("back").onclick=()=>navigate(history[--cursor],false)
+$("forward").onclick=()=>navigate(history[++cursor],false)
+$("plus").onclick=()=>{zoom=Math.min(1.65,zoom+.1);draw()}
+$("minus").onclick=()=>{zoom=Math.max(.55,zoom-.1);draw()}
+$("reset").onclick=()=>{zoom=1;draw()}
+$("open").onclick=openScan
+$("download").onclick=download
+$("evidence").onclick=$("digest").onclick=evidenceModal
+$("about").onclick=about
+$("close").onclick=()=>$("dialog").close()
+for (const b of views) b.onclick=()=>switchView(b.dataset.view)
+for (const b of panes) b.onclick=()=>pane(b.dataset.pane)
+document.addEventListener("keydown",event=>{
+  if (event.key==="/" && !event.metaKey && !event.ctrlKey && !event.altKey && !$("dialog").open &&
+      !["INPUT","TEXTAREA","SELECT"].includes(event.target.tagName)) {
+    event.preventDefault()
+    pane("symbols")
+    $("search").focus()
+  }
+})
+let drag=null
+stage.addEventListener("pointerdown",e=>{
+  if (e.pointerType!=="mouse" || e.button!==0 || e.target.closest("button")) return
+  drag={x:stage.scrollLeft+e.clientX,y:stage.scrollTop+e.clientY}
+  stage.setPointerCapture(e.pointerId)
+  stage.classList.add("dragging")
+})
+stage.addEventListener("pointermove",e=>{
+  if (drag) {stage.scrollLeft=drag.x-e.clientX;stage.scrollTop=drag.y-e.clientY}
+})
+stage.addEventListener("lostpointercapture",()=>{drag=null;stage.classList.remove("dragging")})
+projectOptions()
+activate(0)
+new ResizeObserver(()=>draw()).observe(stage)
+})()
+</script>
+</body>
+</html>

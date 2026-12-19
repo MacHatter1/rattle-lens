@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.gif binary
+*.png binary
+*.jpg binary
+*.woff2 binary
+demo.html linguist-generated=true
+# Preserve the verbatim compiler transcript, including spaces in progress lines.
+examples/**/*.log -whitespace

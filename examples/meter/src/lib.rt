@@ -1,0 +1,23 @@
+// Source inspection fixture. The C library is deliberately absent.
+mod calibration;
+
+unsafe extern "C" {
+    #[total]
+    pub safe fn read_raw() -> u8
+        ensures { result ≤ 100 };
+}
+
+#[total]
+pub fn classify(level: u8) -> bool
+    requires { level ≤ 100 }
+    ensures { result ≡ specs.is_high level }
+{
+    level > 70
+}
+
+#[total]
+pub fn alarm() -> bool
+    ensures { result ≡ true ⊎ result ≡ false }
+{
+    classify(read_raw())
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 156" fill="none" stroke="#1c3426" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <title>Boomslang peering through a fork in the branches</title>
+  <path d="M108 102c8 33 79 31 77-5-1-21-23-23-20-2q2 13 23 1l19-13" stroke-width="23"/>
+  <path d="M108 102c8 33 79 31 77-5-1-21-23-23-20-2q2 13 23 1l19-13" stroke-width="15" stroke="#8bcb4c"/>
+  <path d="M23 110h70L53 79m40 31h54l33-35h24" stroke-width="14"/>
+  <path d="M23 110h70L53 79m40 31h54l33-35h24" stroke="#df9d5e" stroke-width="7"/>
+  <g fill="#eff8af">
+    <circle cx="22" cy="110" r="10"/><circle cx="53" cy="79" r="9"/><circle cx="203" cy="75" r="10"/>
+  </g>
+  <path d="M107 71c-29-3-39 61-3 58 25-2 31-53 4-69" stroke-width="31"/>
+  <path d="M107 71c-29-3-39 61-3 58 25-2 31-53 4-69" stroke-width="23" stroke="#8bcb4c"/>
+  <path d="m96 98 7 4m-8 9 6 2" stroke="#397e38" stroke-width="5"/>
+  <path fill="#8bcb4c" d="M92 76Q71 58 86 35q20-24 53-9l32 19q17 19-10 28-35 14-55 5"/>
+  <path d="M133 67q9 2 40-7m-7-10h1"/>
+  <path d="M155 65c6 3 18 0 24-6l5-7m-5 7 11-1" stroke="#e05b49" stroke-width="3.5"/>
+  <circle cx="113" cy="44" r="24" fill="#faf3cb"/>
+  <circle cx="119" cy="44" r="15" fill="#1c3426"/>
+  <circle cx="124" cy="37" r="5" fill="#faf3cb" stroke="none"/>
+  <path d="M35 57C8 58 13 36 12 31q29 1 23 26zm2-2q-4-34 28-37-1 27-28 37z" fill="#8bcb4c"/>
+</svg>

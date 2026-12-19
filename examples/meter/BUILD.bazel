@@ -1,0 +1,9 @@
+# A scanner fixture. No native library or executable is supplied.
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "meter",
+    axioms = ["Prim.Axiom.lem"],
+    unproved = ["calibration"],
+    cc_deps = [":sensor"],
+)

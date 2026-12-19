@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rattle-lens"
+version = "0.1.0"
+description = "Offline dependency maps and trust review for Rattle and AnTT"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+rattle-lens = "rattle_lens.cli:main"
+
+[tool.setuptools]
+packages = ["rattle_lens"]
+license-files = ["LICENSE", "docs/LICENSE-lexer.txt"]
+
+[tool.setuptools.package-data]
+rattle_lens = ["assets/*"]

@@ -1,0 +1,4 @@
+// This module is listed under unproved in BUILD.bazel.
+pub fn baseline() -> u8 {
+    40
+}
